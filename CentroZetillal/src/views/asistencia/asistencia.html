@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Asistencia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/asistencia.css">
+</head>
+
+<body>
+    <nav class="top-nav">
+        <span class="top-nav-brand">Centro Zetillal</span>
+        <div class="top-nav-links">
+            <a href="/actividades" class="top-nav-link">Actividades</a>
+            <a href="/asistencia" class="top-nav-link active">Asistencia</a>
+        </div>
+    </nav>
+
+    <div class="alert-success" id="alertSuccess" style="display:none;">
+        <span id="msgSuccess"></span>
+    </div>
+
+    <div class="alert-error" id="alertError" style="display:none;">
+        <span id="msgError"></span>
+    </div>
+
+    <div class="page-header">
+        <div class="page-header-left">
+            <h2>Gestión de Asistencia</h2>
+            <p>Consulta y registro de asistencia</p>
+        </div>
+
+        <div class="header-actions">
+            <button type="button" id="btnNuevaAsistencia" class="btn-primary">
+                Registrar Asistencia
+            </button>
+        </div>
+    </div>
+
+    <div class="stats-row">
+        <div class="stat-card">
+            <div class="stat-info">
+                <p>Total Registros</p>
+                <strong id="statTotal">0</strong>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-info">
+                <p>Temprano (Antes 08:00)</p>
+                <strong id="statTemprano">0</strong>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-info">
+                <p>Llegada Tarde</p>
+                <strong id="statTarde">0</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-card">
+        <div class="table-toolbar">
+            <div class="search-wrap">
+                <input type="text"
+                       id="searchInput"
+                       class="search-input"
+                       placeholder="Buscar por identificación o fecha">
+            </div>
+
+            <div class="toolbar-right">
+                <select id="perPageSelect" class="filter-select">
+                    <option value="5">5 por página</option>
+                    <option value="10" selected>10 por página</option>
+                    <option value="25">25 por página</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Identificación</th>
+                        <th>Fecha</th>
+                        <th>Hora de Entrada</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody id="asistenciaTbody">
+                    <tr>
+                        <td colspan="4">
+                            <div class="empty-state">
+                                <p>Cargando asistencia...</p>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="table-footer" id="tableFooter" style="display:none;">
+            <span class="pagination-info" id="paginationInfo">Cargando...</span>
+            <div class="pagination-controls" id="paginationBtns"></div>
+        </div>
+    </div>
+
+    <script src="/js/asistencia/asistencia.js"></script>
+</body>
+
+</html>

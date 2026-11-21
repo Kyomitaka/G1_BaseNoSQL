@@ -4,7 +4,7 @@ const mongoose = require('mongoose');
  
 const connectDB = async () => {
   try {
-    await mongoose.connect('mongodb://localhost:27023/Centro_Zetillal', {
+    await mongoose.connect('mongodb://localhost:27017/Centro_Zetillal', {
     });
     console.log('MongoDB connected');
   } catch (err) {
@@ -12,5 +12,5 @@ const connectDB = async () => {
     process.exit(1);
   }
 };
- 
+
 module.exports = connectDB;

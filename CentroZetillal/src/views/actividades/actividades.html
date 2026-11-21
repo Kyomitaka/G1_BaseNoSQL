@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Actividades</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/actividades.css">
+</head>
+
+<body>
+    <nav class="top-nav">
+        <span class="top-nav-brand">Centro Zetillal</span>
+        <div class="top-nav-links">
+            <a href="/actividades" class="top-nav-link active">Actividades</a>
+        </div>
+    </nav>
+
+    <!-- Mensajes -->
+    <div class="alert-success" id="alertSuccess" style="display:none;">
+        <span id="msgSuccess"></span>
+    </div>
+
+    <div class="alert-error" id="alertError" style="display:none;">
+        <span id="msgError"></span>
+    </div>
+
+    <!-- Encabezado -->
+    <div class="page-header">
+        <div class="page-header-left">
+            <h2>Gestión de Actividades</h2>
+            <p>Consulta y administración de actividades registradas</p>
+        </div>
+
+        <div class="header-actions">
+            <button type="button" id="btnNuevaActividad" class="btn-primary">
+                Nueva Actividad
+            </button>
+        </div>
+    </div>
+
+    <!-- Estadísticas -->
+    <div class="stats-row">
+        <!-- Total -->
+        <div class="stat-card">
+            <div class="stat-icon" style="background:#e0f2fe;">
+                <svg width="22" height="22" viewBox="0 0 24 24"
+                     fill="none" stroke="#0369a1" stroke-width="1.8">
+                    <rect x="3" y="4" width="18" height="18" rx="2"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                </svg>
+            </div>
+            <div class="stat-info">
+                <p>Total Actividades</p>
+                <strong id="statTotal">0</strong>
+            </div>
+        </div>
+
+        <!-- Diarias -->
+        <div class="stat-card">
+            <div class="stat-icon" style="background:#fef3c7;">
+                <svg width="22" height="22" viewBox="0 0 24 24"
+                     fill="none" stroke="#d97706" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                </svg>
+            </div>
+            <div class="stat-info">
+                <p>Actividades Diarias</p>
+                <strong id="statDiarias">0</strong>
+            </div>
+        </div>
+
+        <!-- Semanales -->
+        <div class="stat-card">
+            <div class="stat-icon" style="background:#ede9fe;">
+                <svg width="22" height="22" viewBox="0 0 24 24"
+                     fill="none" stroke="#7c3aed" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+            </div>
+            <div class="stat-info">
+                <p>Actividades Semanales</p>
+                <strong id="statSemanales">0</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabla -->
+    <div class="table-card">
+        <!-- Toolbar -->
+        <div class="table-toolbar">
+            <div class="search-wrap">
+                <input type="text"
+                       id="searchInput"
+                       class="search-input"
+                       placeholder="Buscar actividad por nombre">
+            </div>
+
+            <div class="toolbar-right">
+                <select id="perPageSelect" class="filter-select">
+                    <option value="5">5 por página</option>
+                    <option value="10" selected>10 por página</option>
+                    <option value="25">25 por página</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Tabla -->
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Descripción</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Tema</th>
+                        <th>Lugar</th>
+                        <th>Objetivos</th>
+                        <th>Materiales</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody id="actividadesTbody">
+                    <tr>
+                        <td colspan="11">
+                            <div class="empty-state">
+                                <p>Cargando actividades...</p>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Footer paginación -->
+        <div class="table-footer" id="tableFooter" style="display:none;">
+            <span class="pagination-info" id="paginationInfo">Cargando...</span>
+            <div class="pagination-controls" id="paginationBtns"></div>
+        </div>
+    </div>
+
+    <script src="/js/actividades/actividades.js"></script>
+</body>
+</html>
