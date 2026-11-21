@@ -22,8 +22,13 @@ app.use('/api', itemRoutes);
 app.get('/actividades', (req, res) => {
   res.sendFile(path.join(__dirname, 'views', 'actividades', 'actividades.html'));
 });
-app.get('/actividades/:id/detalle', (req, res) => {
-    res.sendFile(path.join(__dirname, 'views', 'actividades', 'detalle_actividad.html'));
+
+app.get('/actividades/nueva', (req, res) => {
+  res.sendFile(path.join(__dirname, 'views', 'actividades', 'nueva_actividad.html'));
+});
+
+app.get('/actividades/:id/eliminar', (req, res) => {
+  res.sendFile(path.join(__dirname, 'views', 'actividades', 'eliminar_actividad.html'));
 });
 
 

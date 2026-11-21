@@ -147,6 +147,190 @@
         </div>
     </div>
 
+    <!-- Modal Ver Actividad -->
+    <div class="modal-backdrop" id="modalVerActividad" style="display: none;" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalActNombre">
+            <div class="modal-header">
+                <div>
+                    <h3 id="modalActNombre">Detalle de Actividad</h3>
+                    <p id="modalActSubtitulo">Información general de la actividad</p>
+                </div>
+                <button type="button" class="modal-close" id="btnCerrarModalAct" aria-label="Cerrar modal">&times;</button>
+            </div>
+
+            <div class="modal-body">
+                <div class="modal-badges">
+                    <span id="modalChipFecha" class="badge badge-active">-</span>
+                    <span id="modalChipHora" class="badge badge-active">-</span>
+                    <span id="modalChipTema" class="badge badge-active">-</span>
+                </div>
+
+                <div class="modal-desc-box">
+                    <span class="modal-field-label">Descripción</span>
+                    <p id="modalActDescripcion" class="modal-desc-text">-</p>
+                </div>
+
+                <div class="modal-info-grid">
+                    <div class="modal-info-item">
+                        <span class="modal-field-label">Lugar</span>
+                        <span id="modalActLugar" class="modal-field-value">-</span>
+                    </div>
+
+                    <div class="modal-info-item">
+                        <span class="modal-field-label">Tema</span>
+                        <span id="modalActTema" class="modal-field-value">-</span>
+                    </div>
+
+                    <div class="modal-info-item">
+                        <span class="modal-field-label">Fecha</span>
+                        <span id="modalActFecha" class="modal-field-value">-</span>
+                    </div>
+
+                    <div class="modal-info-item">
+                        <span class="modal-field-label">Hora</span>
+                        <span id="modalActHora" class="modal-field-value">-</span>
+                    </div>
+
+                    <div class="modal-info-item">
+                        <span class="modal-field-label">Objetivos</span>
+                        <span id="modalActObjetivos" class="modal-field-value">-</span>
+                    </div>
+
+                    <div class="modal-info-item">
+                        <span class="modal-field-label">Materiales</span>
+                        <span id="modalActMateriales" class="modal-field-value">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-primary" id="btnCerrarModalActFooter">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Editar Actividad -->
+    <div class="modal-backdrop" id="modalEditarActividad" style="display: none;" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalEditTitulo">
+            <div class="modal-header">
+                <div>
+                    <h3 id="modalEditTitulo">Editar Actividad</h3>
+                    <p>Modifica los datos de la actividad seleccionada</p>
+                </div>
+                <button type="button" class="modal-close" id="btnCerrarModalEdit" aria-label="Cerrar modal">&times;</button>
+            </div>
+
+            <form id="formEditarActividad" class="modal-body">
+                <input type="hidden" id="editActividadId">
+
+                <div class="modal-edit-grid">
+                    <div class="modal-info-item">
+                        <label for="editNombre" class="modal-field-label">Nombre</label>
+                        <input type="text"
+                               id="editNombre"
+                               name="NOMBRE"
+                               class="modal-field-input"
+                               required>
+                    </div>
+
+                    <div class="modal-info-item">
+                        <label for="editTema" class="modal-field-label">Tema</label>
+                        <input type="text"
+                               id="editTema"
+                               name="TEMA"
+                               class="modal-field-input"
+                               required>
+                    </div>
+
+                    <div class="modal-info-item">
+                        <label for="editFecha" class="modal-field-label">Fecha</label>
+                        <input type="date"
+                               id="editFecha"
+                               name="FECHA"
+                               class="modal-field-input"
+                               required>
+                    </div>
+
+                    <div class="modal-info-item">
+                        <label for="editHora" class="modal-field-label">Hora</label>
+                        <input type="time"
+                               id="editHora"
+                               name="HORA"
+                               class="modal-field-input"
+                               required>
+                    </div>
+
+                    <div class="modal-info-item">
+                        <label for="editLugar" class="modal-field-label">Lugar</label>
+                        <input type="text"
+                               id="editLugar"
+                               name="LUGAR"
+                               class="modal-field-input"
+                               required>
+                    </div>
+
+                    <div class="modal-info-item">
+                        <label for="editMateriales" class="modal-field-label">Materiales</label>
+                        <input type="text"
+                               id="editMateriales"
+                               name="MATERIALES"
+                               class="modal-field-input">
+                    </div>
+
+                    <div class="modal-info-item">
+                        <label for="editObjetivos" class="modal-field-label">Objetivos</label>
+                        <textarea id="editObjetivos"
+                                  name="OBJETIVOS"
+                                  rows="3"
+                                  class="modal-field-input modal-field-textarea"></textarea>
+                    </div>
+
+                    <div class="modal-info-item">
+                        <label for="editDescripcion" class="modal-field-label">Descripción</label>
+                        <textarea id="editDescripcion"
+                                  name="DESCRIPCION"
+                                  rows="3"
+                                  class="modal-field-input modal-field-textarea"></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-edit-actions">
+                    <button type="submit" class="btn-primary">Guardar Cambios</button>
+                    <button type="button" class="btn-primary" id="btnCancelarModalEdit">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Eliminar Actividad -->
+    <div class="modal-backdrop" id="modalEliminarActividad" style="display: none;" aria-hidden="true">
+        <div class="modal-card modal-card-sm" role="dialog" aria-modal="true" aria-labelledby="modalDeleteTitulo">
+            <div class="modal-header">
+                <div>
+                    <h3 id="modalDeleteTitulo">Eliminar Actividad</h3>
+                    <p>Confirma si deseas eliminar este registro</p>
+                </div>
+                <button type="button" class="modal-close" id="btnCerrarModalDelete" aria-label="Cerrar modal">&times;</button>
+            </div>
+            <div class="modal-body modal-delete-body">
+                <p class="modal-delete-text">
+                    ¿Confirmas que deseas eliminar permanentemente la actividad <strong id="deleteActividadNombre">esta actividad</strong>?
+                </p>
+
+                <p class="modal-delete-warning">
+                    Esta acción no se puede deshacer.
+                </p>
+
+                <input type="hidden" id="deleteActividadId">
+
+                <div class="modal-edit-actions">
+                    <button type="button" class="btn-primary btn-danger-confirm" id="btnConfirmarEliminar">Sí, eliminar</button>
+                    <button type="button" class="btn-primary" id="btnCancelarModalDelete">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="/js/actividades/actividades.js"></script>
 </body>
 </html>

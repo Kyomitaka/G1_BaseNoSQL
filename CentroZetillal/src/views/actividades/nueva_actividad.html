@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nueva Actividad</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/actividades.css">
+</head>
+
+<body>
+    <!-- Mensajes -->
+    <div class="alert-success" id="alertSuccess" style="display:none;">
+        <span id="msgSuccess"></span>
+    </div>
+
+    <div class="alert-error" id="alertError" style="display:none;">
+        <span id="msgError"></span>
+    </div>
+
+    <!-- Encabezado -->
+    <div class="page-header">
+        <div class="page-header-left">
+            <h2>Nueva Actividad</h2>
+            <p>Registra una nueva actividad en el sistema</p>
+        </div>
+    </div>
+
+    <!-- Formulario -->
+    <div class="table-card">
+        <div class="table-toolbar">
+            <h3>Datos de la Actividad</h3>
+        </div>
+
+        <div class="detail-body">
+            <form id="formNuevaActividad">
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <label for="nombre" class="detail-label">Nombre</label>
+                        <input type="text"
+                               id="nombre"
+                               name="NOMBRE"
+                               class="search-input"
+                               placeholder="Ej. Taller de pintura"
+                               required>
+                    </div>
+
+                    <div class="detail-item">
+                        <label for="tema" class="detail-label">Tema</label>
+                        <input type="text"
+                               id="tema"
+                               name="TEMA"
+                               class="search-input"
+                               placeholder="Ej. Arte"
+                               required>
+                    </div>
+
+                    <div class="detail-item">
+                        <label for="fecha" class="detail-label">Fecha</label>
+                        <input type="date"
+                               id="fecha"
+                               name="FECHA"
+                               class="search-input"
+                               required>
+                    </div>
+
+                    <div class="detail-item">
+                        <label for="hora" class="detail-label">Hora</label>
+                        <input type="time"
+                               id="hora"
+                               name="HORA"
+                               class="search-input"
+                               required>
+                    </div>
+
+                    <div class="detail-item">
+                        <label for="lugar" class="detail-label">Lugar</label>
+                        <input type="text"
+                               id="lugar"
+                               name="LUGAR"
+                               class="search-input"
+                               placeholder="Ej. Salón 2"
+                               required>
+                    </div>
+
+                    <div class="detail-item">
+                        <label for="materiales" class="detail-label">Materiales</label>
+                        <input type="text"
+                               id="materiales"
+                               name="MATERIALES"
+                               class="search-input"
+                               placeholder="Ej. Témperas, pinceles, papel">
+                    </div>
+
+                    <div class="detail-item">
+                        <label for="objetivos" class="detail-label">Objetivos</label>
+                        <textarea id="objetivos"
+                                  name="OBJETIVOS"
+                                  rows="3"
+                                  class="search-input"
+                                  placeholder="Objetivos de la actividad"></textarea>
+                    </div>
+
+                    <div class="detail-item">
+                        <label for="descripcion" class="detail-label">Descripción</label>
+                        <textarea id="descripcion"
+                                  name="DESCRIPCION"
+                                  rows="3"
+                                  class="search-input"
+                                  placeholder="Descripción general de la actividad"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">
+                        Guardar Actividad
+                    </button>
+                    <a href="/actividades" class="btn-primary">
+                        Cancelar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/actividades/nueva_actividad.js"></script>
+</body>
+
+</html>

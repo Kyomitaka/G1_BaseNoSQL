@@ -1,7 +1,11 @@
 // src/services/itemService.js
+const mongoose = require('mongoose');
 const Item = require('../models/item');
  
 class ItemService {
+  isValidId(id) {
+    return mongoose.Types.ObjectId.isValid(id);
+  }
   
   async createItem(data) {
     const item = new Item(data);
