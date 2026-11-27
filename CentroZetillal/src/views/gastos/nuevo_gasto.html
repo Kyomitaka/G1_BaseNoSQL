@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevo Gasto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/gastos.css">
+</head>
+
+<body>
+    <!-- Mensajes -->
+    <div class="alert-success" id="alertSuccess" style="display:none;">
+        <span id="msgSuccess"></span>
+    </div>
+
+    <div class="alert-error" id="alertError" style="display:none;">
+        <span id="msgError"></span>
+    </div>
+
+    <!-- Encabezado -->
+    <div class="page-header">
+        <div class="page-header-left">
+            <h2>Nuevo Gasto</h2>
+            <p>Registra un nuevo gasto en el sistema</p>
+        </div>
+    </div>
+
+    <!-- Formulario -->
+    <div class="table-card">
+        <div class="table-toolbar">
+            <h3>Datos del Gasto</h3>
+        </div>
+
+        <div class="detail-body">
+            <form id="formNuevoGasto">
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <label for="descripcion" class="detail-label">Descripción</label>
+                        <input type="text"
+                               id="descripcion"
+                               name="DESCRIPCION"
+                               class="search-input"
+                               placeholder="Ej. Compra de material didáctico"
+                               required>
+                    </div>
+
+                    <div class="detail-item">
+                        <label for="monto" class="detail-label">Monto</label>
+                        <input type="number"
+                               id="monto"
+                               name="MONTO"
+                               step="any"
+                               min="0"
+                               class="search-input"
+                               placeholder="Ej. 45000"
+                               required>
+                    </div>
+
+                    <div class="detail-item">
+                        <label for="fecha" class="detail-label">Fecha</label>
+                        <input type="date"
+                               id="fecha"
+                               name="FECHA"
+                               class="search-input"
+                               required>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">
+                        Guardar Gasto
+                    </button>
+                    <a href="/gastos" class="btn-primary">
+                        Cancelar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/gastos/nuevo_gasto.js"></script>
+</body>
+
+</html>

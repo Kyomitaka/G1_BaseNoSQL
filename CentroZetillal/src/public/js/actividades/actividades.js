@@ -1,6 +1,5 @@
 /* Paginación y búsqueda para Gestión de Actividades.
-   Carga los registros desde GET /api/actividades y opera sobre filas
-   <tr data-row="true"> en el navegador. */
+   Carga los registros desde GET */
 (function () {
     'use strict';
 
