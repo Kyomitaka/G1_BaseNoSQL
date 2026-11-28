@@ -3,7 +3,7 @@ const mongoose = require('mongoose');
  
 const connectDB = async () => {
   try {
-    await mongoose.connect('mongodb://localhost:27017/Centro_Zetillal', {
+    await mongoose.connect('mongodb://admin:password_123@localhost:27017/Centro_Zetillal?authSource=admin', {
     });
     console.log('MongoDB connected');
   } catch (err) {

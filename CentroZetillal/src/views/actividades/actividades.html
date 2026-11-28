@@ -7,7 +7,9 @@
     <title>Gestión de Actividades</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="/css/actividades.css">
 </head>
 
@@ -17,8 +19,8 @@
             <a href="/inicio" class="brand-box">
                 <span class="brand-badge" aria-hidden="true">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-                        <polyline points="9 22 9 12 15 12 15 22"/>
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                        <polyline points="9 22 9 12 15 12 15 22" />
                     </svg>
                 </span>
                 <span class="brand-text">
@@ -30,10 +32,13 @@
                 <a href="/inicio" class="top-nav-link">Inicio</a>
                 <a href="/actividades" class="top-nav-link active">Actividades</a>
                 <a href="/gastos" class="top-nav-link">Gastos</a>
+                <a href="/presupuestos" class="top-nav-link">Presupuestos</a>
+                <a href="/grupos" class="top-nav-link">Grupos</a>
+                <a href="/matricula" class="top-nav-link">Matrícula</a>
             </div>
         </nav>
     </header>
-    
+
     <!-- Mensajes -->
     <div class="alert-success" id="alertSuccess" style="display:none;">
         <span id="msgSuccess"></span>
@@ -62,11 +67,10 @@
         <!-- Total -->
         <div class="stat-card">
             <div class="stat-icon" style="background:#e0f2fe;">
-                <svg width="22" height="22" viewBox="0 0 24 24"
-                     fill="none" stroke="#0369a1" stroke-width="1.8">
-                    <rect x="3" y="4" width="18" height="18" rx="2"/>
-                    <line x1="8" y1="2" x2="8" y2="6"/>
-                    <line x1="16" y1="2" x2="16" y2="6"/>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="1.8">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
                 </svg>
             </div>
             <div class="stat-info">
@@ -78,10 +82,9 @@
         <!-- Diarias -->
         <div class="stat-card">
             <div class="stat-icon" style="background:#fef3c7;">
-                <svg width="22" height="22" viewBox="0 0 24 24"
-                     fill="none" stroke="#d97706" stroke-width="2">
-                    <circle cx="12" cy="12" r="10"/>
-                    <polyline points="12 6 12 12 16 14"/>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
                 </svg>
             </div>
             <div class="stat-info">
@@ -93,10 +96,9 @@
         <!-- Semanales -->
         <div class="stat-card">
             <div class="stat-icon" style="background:#ede9fe;">
-                <svg width="22" height="22" viewBox="0 0 24 24"
-                     fill="none" stroke="#7c3aed" stroke-width="2">
-                    <rect x="3" y="4" width="18" height="18" rx="2"/>
-                    <line x1="3" y1="10" x2="21" y2="10"/>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
                 </svg>
             </div>
             <div class="stat-info">
@@ -111,10 +113,7 @@
         <!-- Toolbar -->
         <div class="table-toolbar">
             <div class="search-wrap">
-                <input type="text"
-                       id="searchInput"
-                       class="search-input"
-                       placeholder="Buscar actividad por nombre">
+                <input type="text" id="searchInput" class="search-input" placeholder="Buscar actividad por nombre">
             </div>
 
             <div class="toolbar-right">
@@ -170,7 +169,8 @@
                     <h3 id="modalActNombre">Detalle de Actividad</h3>
                     <p id="modalActSubtitulo">Información general de la actividad</p>
                 </div>
-                <button type="button" class="modal-close" id="btnCerrarModalAct" aria-label="Cerrar modal">&times;</button>
+                <button type="button" class="modal-close" id="btnCerrarModalAct"
+                    aria-label="Cerrar modal">&times;</button>
             </div>
 
             <div class="modal-body">
@@ -232,7 +232,8 @@
                     <h3 id="modalEditTitulo">Editar Actividad</h3>
                     <p>Modifica los datos de la actividad seleccionada</p>
                 </div>
-                <button type="button" class="modal-close" id="btnCerrarModalEdit" aria-label="Cerrar modal">&times;</button>
+                <button type="button" class="modal-close" id="btnCerrarModalEdit"
+                    aria-label="Cerrar modal">&times;</button>
             </div>
 
             <form id="formEditarActividad" class="modal-body">
@@ -241,71 +242,44 @@
                 <div class="modal-edit-grid">
                     <div class="modal-info-item">
                         <label for="editNombre" class="modal-field-label">Nombre</label>
-                        <input type="text"
-                               id="editNombre"
-                               name="NOMBRE"
-                               class="modal-field-input"
-                               required>
+                        <input type="text" id="editNombre" name="NOMBRE" class="modal-field-input" required>
                     </div>
 
                     <div class="modal-info-item">
                         <label for="editTema" class="modal-field-label">Tema</label>
-                        <input type="text"
-                               id="editTema"
-                               name="TEMA"
-                               class="modal-field-input"
-                               required>
+                        <input type="text" id="editTema" name="TEMA" class="modal-field-input" required>
                     </div>
 
                     <div class="modal-info-item">
                         <label for="editFecha" class="modal-field-label">Fecha</label>
-                        <input type="date"
-                               id="editFecha"
-                               name="FECHA"
-                               class="modal-field-input"
-                               required>
+                        <input type="date" id="editFecha" name="FECHA" class="modal-field-input" required>
                     </div>
 
                     <div class="modal-info-item">
                         <label for="editHora" class="modal-field-label">Hora</label>
-                        <input type="time"
-                               id="editHora"
-                               name="HORA"
-                               class="modal-field-input"
-                               required>
+                        <input type="time" id="editHora" name="HORA" class="modal-field-input" required>
                     </div>
 
                     <div class="modal-info-item">
                         <label for="editLugar" class="modal-field-label">Lugar</label>
-                        <input type="text"
-                               id="editLugar"
-                               name="LUGAR"
-                               class="modal-field-input"
-                               required>
+                        <input type="text" id="editLugar" name="LUGAR" class="modal-field-input" required>
                     </div>
 
                     <div class="modal-info-item">
                         <label for="editMateriales" class="modal-field-label">Materiales</label>
-                        <input type="text"
-                               id="editMateriales"
-                               name="MATERIALES"
-                               class="modal-field-input">
+                        <input type="text" id="editMateriales" name="MATERIALES" class="modal-field-input">
                     </div>
 
                     <div class="modal-info-item">
                         <label for="editObjetivos" class="modal-field-label">Objetivos</label>
-                        <textarea id="editObjetivos"
-                                  name="OBJETIVOS"
-                                  rows="3"
-                                  class="modal-field-input modal-field-textarea"></textarea>
+                        <textarea id="editObjetivos" name="OBJETIVOS" rows="3"
+                            class="modal-field-input modal-field-textarea"></textarea>
                     </div>
 
                     <div class="modal-info-item">
                         <label for="editDescripcion" class="modal-field-label">Descripción</label>
-                        <textarea id="editDescripcion"
-                                  name="DESCRIPCION"
-                                  rows="3"
-                                  class="modal-field-input modal-field-textarea"></textarea>
+                        <textarea id="editDescripcion" name="DESCRIPCION" rows="3"
+                            class="modal-field-input modal-field-textarea"></textarea>
                     </div>
                 </div>
 
@@ -325,11 +299,13 @@
                     <h3 id="modalDeleteTitulo">Eliminar Actividad</h3>
                     <p>Confirma si deseas eliminar este registro</p>
                 </div>
-                <button type="button" class="modal-close" id="btnCerrarModalDelete" aria-label="Cerrar modal">&times;</button>
+                <button type="button" class="modal-close" id="btnCerrarModalDelete"
+                    aria-label="Cerrar modal">&times;</button>
             </div>
             <div class="modal-body modal-delete-body">
                 <p class="modal-delete-text">
-                    ¿Confirmas que deseas eliminar permanentemente la actividad <strong id="deleteActividadNombre">esta actividad</strong>?
+                    ¿Confirmas que deseas eliminar permanentemente la actividad <strong id="deleteActividadNombre">esta
+                        actividad</strong>?
                 </p>
 
                 <p class="modal-delete-warning">
@@ -339,7 +315,8 @@
                 <input type="hidden" id="deleteActividadId">
 
                 <div class="modal-edit-actions">
-                    <button type="button" class="btn-primary btn-danger-confirm" id="btnConfirmarEliminar">Sí, eliminar</button>
+                    <button type="button" class="btn-primary btn-danger-confirm" id="btnConfirmarEliminar">Sí,
+                        eliminar</button>
                     <button type="button" class="btn-primary" id="btnCancelarModalDelete">Cancelar</button>
                 </div>
             </div>
@@ -355,4 +332,5 @@
 
     <script src="/js/actividades/actividades.js"></script>
 </body>
+
 </html>

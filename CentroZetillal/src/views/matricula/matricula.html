@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gestión de Matrícula — Centro Infantil Zetillal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/matricula.css">
+</head>
+
+<body>
+
+
+    <header class="site-header">
+        <nav class="navbar" aria-label="Navegación principal">
+
+            <a href="/inicio" class="brand-box">
+                <span class="brand-badge" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                        <polyline points="9 22 9 12 15 12 15 22" />
+                    </svg>
+                </span>
+
+                <span class="brand-text">
+                    <span class="brand-name">Centro Infantil Zetillal</span>
+                </span>
+            </a>
+
+            <div class="top-nav-links">
+                <a href="/inicio" class="top-nav-link">Inicio</a>
+                <a href="/actividades" class="top-nav-link">Actividades</a>
+                <a href="/gastos" class="top-nav-link">Gastos</a>
+                <a href="/presupuestos" class="top-nav-link">Presupuestos</a>
+                <a href="/grupos" class="top-nav-link">Grupos</a>
+                <a href="/matricula" class="top-nav-link active">Matrícula</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="page-container">
+
+        <section class="page-header">
+            <div>
+                <h2>Gestión de Matrícula</h2>
+                <p>Registro de matrículas y asignación a grupos disponibles.</p>
+            </div>
+
+            <button class="btn-primary" id="btnNuevo" type="button">
+                + Nuevo registro
+            </button>
+        </section>
+
+        <section class="stats-row">
+
+            <div class="stat-card">
+                <p>TOTAL DE MATRÍCULAS</p>
+                <strong id="statTotal">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <p>CUPOS ASIGNADOS</p>
+                <strong id="statCupos">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <p>GRUPOS DISPONIBLES</p>
+                <strong id="statGrupos">0</strong>
+            </div>
+
+        </section>
+
+        <section class="table-card">
+
+            <div class="table-toolbar">
+
+                <input class="search-input" id="buscar" placeholder="Buscar matrículas..." type="search">
+                <button class="btn-secondary" id="btnRecargar" type="button">
+                    Actualizar
+                </button>
+            </div>
+
+            <div class="table-responsive">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Grupo</th>
+                            <th>Identificación</th>
+                            <th>Fecha matrícula</th>
+                            <th>Cupos asignados</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaBody">
+                        <tr>
+                            <td colspan="5">
+                                <div class="empty-state">
+                                    <p>Cargando matrículas...</p>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+        </section>
+
+        <p id="mensaje" role="status"></p>
+
+    </main>
+
+
+    <div class="modal-backdrop" id="modal" aria-hidden="true">
+
+        <div class="modal-card" role="dialog" aria-modal="true">
+
+            <div class="modal-header">
+                <h3 id="modalTitulo">Nueva matrícula</h3>
+
+                <button type="button" id="cerrarModal" aria-label="Cerrar">
+                    &times;
+                </button>
+            </div>
+
+            <form id="formRegistro">
+
+                <div class="modal-body">
+
+                    <input type="hidden" id="registroId">
+
+                    <div class="form-group">
+                        <label for="grupo">Grupo</label>
+                        <select id="grupo" required>
+                            <option value="">Cargando grupos...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cuposAsignados">Cupos asignados</label>
+                        <input id="cuposAsignados" type="number" min="1" step="1" value="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="identificacion">Identificación del niño (opcional)</label>
+                        <input id="identificacion" maxlength="30" placeholder="Identificación registrada en Persona">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fechaMatricula">Fecha de matrícula</label>
+                        <input id="fechaMatricula" type="date" required>
+                    </div>
+
+                    <p id="errorFormulario"></p>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button" class="btn-secondary" id="cancelar">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="btn-primary">
+                        Guardar
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="/js/matricula/matricula.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Presupuestos — Centro Infantil Zetillal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/presupuestos.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/inicio" class="brand-box">
+        <span class="brand-badge">⌂</span>
+        <span class="brand-text">
+            <span class="brand-name">Centro Infantil Zetillal</span>
+        </span>
+    </a>
+
+    <nav class="top-nav-links">
+        <a href="/inicio" class="top-nav-link">Inicio</a>
+        <a href="/actividades" class="top-nav-link">Actividades</a>
+        <a href="/gastos" class="top-nav-link">Gastos</a>
+        <a href="/presupuestos" class="top-nav-link active">Presupuestos</a>
+        <a href="/grupos" class="top-nav-link">Grupos</a>
+        <a href="/matricula" class="top-nav-link">Matrícula</a>
+    </nav>
+</header>
+
+<main class="page-container">
+
+    <section class="page-header">
+        <div class="page-header-left">
+            <h2>Gestión de Presupuestos</h2>
+            <p>Administración de presupuestos estatales, donaciones y fondos propios.</p>
+        </div>
+
+        <button class="btn-primary" id="btnNuevo" type="button">
+            + Nuevo presupuesto
+        </button>
+    </section>
+
+    <div id="mensaje" role="status"></div>
+
+    
+    <section class="stats-row">
+
+        <div class="stat-card">
+            <div class="stat-icon">▤</div>
+            <div class="stat-info">
+                <p>Presupuestos registrados</p>
+                <strong id="statTotal">0</strong>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">₡</div>
+            <div class="stat-info">
+                <p>Monto asignado</p>
+                <strong id="statAsignado">₡0</strong>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">◈</div>
+            <div class="stat-info">
+                <p>Presupuestos estatales</p>
+                <strong id="statEstatal">0</strong>
+            </div>
+        </div>
+
+    </section>
+
+    
+    <section class="table-card">
+
+        <div class="table-toolbar">
+            <input
+                type="search"
+                class="search-input"
+                id="buscar"
+                placeholder="Buscar presupuestos..."
+            >
+
+            <button class="btn-secondary" id="btnRecargar" type="button">
+                Actualizar
+            </button>
+        </div>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Entidad estatal</th>
+                        <th>Tipo de fondo</th>
+                        <th>Descripción</th>
+                        <th>Fecha</th>
+                        <th>Monto asignado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tablaBody">
+                    <tr>
+                        <td colspan="6">
+                            <div class="empty-state">
+                                Cargando presupuestos...
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+</main>
+
+
+<div class="modal-backdrop" id="modal">
+
+    <div class="modal-card">
+
+        <div class="modal-header">
+            <h3 id="modalTitulo">Nuevo presupuesto</h3>
+
+            <button type="button" id="cerrarModal" class="close-modal">
+                &times;
+            </button>
+        </div>
+
+        <form id="formRegistro">
+
+            <input type="hidden" id="registroId">
+
+            <div class="modal-body">
+
+                <div class="form-group">
+                    <label for="entidadEstatal">Entidad estatal (opcional)</label>
+
+                    <select id="entidadEstatal">
+                        <option value="">Sin entidad asociada</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="tipoFondo">Tipo de fondo</label>
+
+                    <select id="tipoFondo" required>
+                        <option value="">Seleccione una opción</option>
+                        <option value="Estatal">Estatal</option>
+                        <option value="Donación">Donación</option>
+                        <option value="Fondos propios">Fondos propios</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="descripcion">Descripción</label>
+                    <input
+                        type="text"
+                        id="descripcion"
+                        maxlength="180"
+                        required
+                        placeholder="Descripción del presupuesto"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="monto">Monto asignado (₡)</label>
+                    <input
+                        type="number"
+                        id="monto"
+                        min="1"
+                        step="1"
+                        required
+                        placeholder="Ej. 500000"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="fecha">Fecha</label>
+                    <input type="date" id="fecha" required>
+                </div>
+
+                <p id="errorFormulario"></p>
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" id="cancelar">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn-primary">
+                    Guardar presupuesto
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<script src="/js/presupuestos/presupuestos.js"></script>
+
+</body>
+</html>
