@@ -7,4 +7,5 @@ const entidadEstatalSchema = new mongoose.Schema({
   CORREO_INSTITUCIONAL: String,
   REPRESENTANTE: String
 }, { collection: 'Entidad_Estatal' });
+
 module.exports = mongoose.model('EntidadEstatal', entidadEstatalSchema);

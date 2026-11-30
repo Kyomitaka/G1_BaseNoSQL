@@ -9,6 +9,9 @@ const gastosRoutes = require('./routes/gastosRoutes');
 const presupuestosRoutes = require('./routes/presupuestosRoutes');
 const gruposRoutes = require('./routes/gruposRoutes');
 const matriculaRoutes = require('./routes/matriculaRoutes');
+const asistenciaRoutes = require('./routes/asistenciaRoutes');
+const usuarioRoutes = require('./routes/usuarioRoutes');
+const entidadEstatalRoutes = require('./routes/entidadEstatalRoutes');
 
 const app = express();
 connectDB();
@@ -22,6 +25,9 @@ app.use('/api', gastosRoutes);
 app.use('/api', presupuestosRoutes);
 app.use('/api', gruposRoutes);
 app.use('/api', matriculaRoutes);
+app.use('/api', asistenciaRoutes);
+app.use('/api', usuarioRoutes);
+app.use('/api', entidadEstatalRoutes);
 
 app.get('/', (req, res) => res.redirect('/inicio'));
 
@@ -35,6 +41,15 @@ app.get('/gastos/nuevo_gasto', (req, res) => res.sendFile(path.join(__dirname, '
 app.get('/presupuestos', (req, res) => res.sendFile(path.join(__dirname, 'views', 'presupuestos', 'presupuestos.html')));
 app.get('/grupos', (req, res) => res.sendFile(path.join(__dirname, 'views', 'grupos', 'grupos.html')));
 app.get('/matricula', (req, res) => res.sendFile(path.join(__dirname, 'views', 'matricula', 'matricula.html')));
+
+app.get('/asistencia', (req, res) => res.sendFile(path.join(__dirname, 'views', 'asistencia', 'asistencia.html')));
+app.get('/asistencia/nueva', (req, res) => res.sendFile(path.join(__dirname, 'views', 'asistencia', 'nueva_asistencia.html')));
+
+app.get('/usuario', (req, res) => res.sendFile(path.join(__dirname, 'views', 'usuario', 'usuario.html')));
+app.get('/usuario/nuevo', (req, res) => res.sendFile(path.join(__dirname, 'views', 'usuario', 'nuevo_usuario.html')));
+
+app.get('/entidadEstatal', (req, res) => res.sendFile(path.join(__dirname, 'views', 'entidadEstatal', 'entidadEstatal.html')));
+app.get('/entidadEstatal/nuevo', (req, res) => res.sendFile(path.join(__dirname, 'views', 'entidadEstatal', 'nueva_entidadEstatal.html')));
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));

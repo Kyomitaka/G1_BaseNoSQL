@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nueva Asistencia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/asistencia.css">
+</head>
+
+<body>
+    <!-- Mensajes -->
+    <div class="alert-success" id="alertSuccess" style="display:none;">
+        <span id="msgSuccess"></span>
+    </div>
+
+    <div class="alert-error" id="alertError" style="display:none;">
+        <span id="msgError"></span>
+    </div>
+
+    <!-- Encabezado -->
+    <div class="page-header">
+        <div class="page-header-left">
+            <h2>Nueva Asistencia</h2>
+            <p>Registra la asistencia o inasistencia de un niño</p>
+        </div>
+    </div>
+
+    <!-- Formulario -->
+    <div class="table-card">
+        <div class="table-toolbar">
+            <h3>Datos de la Asistencia</h3>
+        </div>
+
+        <div class="detail-body">
+            <form id="formNuevaAsistencia">
+                <div class="detail-grid">
+
+                    <div class="detail-item">
+                        <label for="identificacion" class="detail-label">Identificación</label>
+                        <input type="text"
+                               id="identificacion"
+                               name="IDENTIFICACION"
+                               class="search-input"
+                               placeholder="Ej. 4-4444-4444"
+                               required>
+                    </div>
+
+                    <div class="detail-item">
+                        <label for="fecha" class="detail-label">Fecha</label>
+                        <input type="date"
+                               id="fecha"
+                               name="FECHA"
+                               class="search-input"
+                               required>
+                    </div>
+
+                    <div class="detail-item">
+                        <label for="estado" class="detail-label">Estado</label>
+                        <select id="estado"
+                                name="ESTADO"
+                                class="search-input"
+                                required>
+                            <option value="Presente">Presente</option>
+                            <option value="Ausente">Ausente</option>
+                        </select>
+                    </div>
+
+                    <div class="detail-item">
+                        <label for="horaEntrada" class="detail-label">Hora de entrada</label>
+                        <input type="time"
+                               id="horaEntrada"
+                               name="HORA_ENTRADA"
+                               class="search-input"
+                               required>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">
+                        Guardar Asistencia
+                    </button>
+                    <a href="/asistencia" class="btn-primary">
+                        Cancelar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/asistencia/nueva_asistencia.js"></script>
+</body>
+
+</html>
