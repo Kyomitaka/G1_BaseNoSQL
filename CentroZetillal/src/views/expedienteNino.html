@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expediente del Niño | Centro Infantil Zetillal</title>
+    <link rel="stylesheet" href="/css/expedienteNino.css">
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- MENÚ LATERAL -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon">✿</span>
+                <div>
+                    <strong>Centro Infantil</strong>
+                    <small>Zetillal</small>
+                </div>
+            </div>
+
+            <nav class="menu">
+                <a href="/inicio">Inicio</a>
+                <a href="/actividades">Actividades</a>
+                <a href="/gastos">Gastos</a>
+                <a href="/presupuestos">Presupuestos</a>
+                <a href="/grupos">Grupos</a>
+                <a href="/matricula">Matrícula</a>
+                <a href="/expediente-personal">Expediente personal</a>
+                <a href="/expediente-nino" class="active">Expediente del niño</a>
+            </nav>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="main-content">
+
+            <header class="top-header">
+                <div>
+                    <span class="subtitle">ADMINISTRACIÓN</span>
+                    <h1>Expediente del niño</h1>
+                    <p>Registro de información personal, académica y médica.</p>
+                </div>
+
+                <button class="btn-primary" id="btnNuevo" type="button">
+                    + Nuevo expediente
+                </button>
+            </header>
+
+            <!-- ESTADÍSTICAS -->
+            <section class="stats">
+
+                <article class="stat-card">
+                    <span>Total de expedientes</span>
+                    <strong id="statTotal">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span>Registrados este mes</span>
+                    <strong id="statMes">0</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span>Último registro</span>
+                    <strong id="statUltimo">—</strong>
+                </article>
+
+            </section>
+
+            <!-- TABLA -->
+            <section class="content-card">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Expedientes registrados</h2>
+                        <p>Consulta y administra los expedientes de los niños.</p>
+                    </div>
+
+                    <button class="btn-secondary" id="btnRecargar" type="button">
+                        Actualizar
+                    </button>
+                </div>
+
+                <div class="table-toolbar">
+                    <input
+                        type="search"
+                        id="buscar"
+                        placeholder="Buscar por nombre o identificación...">
+                </div>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nombre del niño</th>
+                                <th>Identificación</th>
+                                <th>Área</th>
+                                <th>Fecha de registro</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tablaBody">
+                            <tr>
+                                <td colspan="5" class="empty-state">
+                                    Cargando expedientes...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <p id="mensaje" role="status"></p>
+
+        </main>
+    </div>
+
+    <!-- MODAL DEL FORMULARIO -->
+    <div class="modal-backdrop" id="modal" aria-hidden="true">
+
+        <section class="modal-card" role="dialog"
+            aria-modal="true" aria-labelledby="modalTitulo">
+
+            <header class="modal-header">
+                <div>
+                    <span class="subtitle">REGISTRO</span>
+                    <h2 id="modalTitulo">Nuevo expediente</h2>
+                </div>
+
+                <button type="button" id="cerrarModal" class="btn-close"
+                    aria-label="Cerrar">&times;</button>
+            </header>
+
+            <form id="formRegistro">
+
+                <div class="modal-body">
+
+                    <input type="hidden" id="registroId">
+
+                    <!-- DATOS DEL NIÑO -->
+                    <section class="form-section">
+                        <h3>1. Información personal</h3>
+                        <p>Seleccione al niño al que pertenece el expediente.</p>
+
+                        <div class="form-group">
+                            <label for="identificacion">Niño</label>
+                            <select id="identificacion" required>
+                                <option value="">Cargando niños...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="area">Área asignada</label>
+                                <select id="area">
+                                    <option value="">Seleccione un área</option>
+                                    <option value="1">Maternal</option>
+                                    <option value="2">Preescolar</option>
+                                    <option value="3">Estimulación temprana</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="fechaRegistro">Fecha de registro</label>
+                                <input type="date" id="fechaRegistro" required>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ENCARGADO -->
+                    <section class="form-section">
+                        <h3>2. Encargado legal</h3>
+                        <p>Información de una persona responsable del niño.</p>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="encargadoNombre">Nombre completo</label>
+                                <input type="text" id="encargadoNombre"
+                                    placeholder="Nombre y apellidos">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="encargadoIdentificacion">Identificación</label>
+                                <input type="text" id="encargadoIdentificacion"
+                                    placeholder="Número de identificación">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="encargadoParentesco">Parentesco</label>
+                                <input type="text" id="encargadoParentesco"
+                                    placeholder="Madre, padre, tutor...">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="encargadoTelefono">Teléfono</label>
+                                <input type="tel" id="encargadoTelefono"
+                                    placeholder="8888-8888">
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="encargadoCorreo">Correo electrónico</label>
+                                <input type="email" id="encargadoCorreo"
+                                    placeholder="correo@ejemplo.com">
+                            </div>
+
+                            <div class="form-group full-width checkbox-group">
+                                <label for="encargadoPrincipal">
+                                    <input type="checkbox" id="encargadoPrincipal">
+                                    Encargado principal
+                                </label>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- INFORMACIÓN ACADÉMICA -->
+                    <section class="form-section">
+                        <h3>3. Información académica</h3>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="nivel">Nivel académico</label>
+                                <input type="text" id="nivel"
+                                    placeholder="Ej. Maternal">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="grupo">Grupo</label>
+                                <input type="text" id="grupo"
+                                    placeholder="Ej. Los Ositos">
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="observacionesAcademicas">Observaciones</label>
+                                <textarea id="observacionesAcademicas" rows="2"></textarea>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- CONTACTO -->
+                    <section class="form-section">
+                        <h3>4. Información de contacto</h3>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="telefonoEmergencia">Teléfono de emergencia</label>
+                                <input type="tel" id="telefonoEmergencia"
+                                    placeholder="8888-8888">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="direccion">Dirección</label>
+                                <input type="text" id="direccion"
+                                    placeholder="Dirección del niño">
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="observacionesContacto">Observaciones</label>
+                                <textarea id="observacionesContacto" rows="2"></textarea>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- PERSONA AUTORIZADA -->
+                    <section class="form-section">
+                        <h3>5. Persona autorizada</h3>
+                        <p>Información de una persona autorizada para retirar al niño.</p>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="autorizadoNombre">Nombre completo</label>
+                                <input type="text" id="autorizadoNombre">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="autorizadoIdentificacion">Identificación</label>
+                                <input type="text" id="autorizadoIdentificacion">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="autorizadoParentesco">Parentesco</label>
+                                <input type="text" id="autorizadoParentesco">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="autorizadoTelefono">Teléfono</label>
+                                <input type="tel" id="autorizadoTelefono">
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- HISTORIAL MÉDICO -->
+                    <section class="form-section">
+                        <h3>6. Historial médico</h3>
+
+                        <div class="form-group">
+                            <label for="alergiaNombre">Alergias</label>
+                            <input type="text" id="alergiaNombre"
+                                placeholder="Ej. Alergia al maní">
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="vacunaNombre">Vacunas</label>
+                                <input type="text" id="vacunaNombre"
+                                    placeholder="Nombre de la vacuna">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="vacunaFecha">Fecha de aplicación</label>
+                                <input type="date" id="vacunaFecha">
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="medicamentoNombre">Medicamentos</label>
+                                <input type="text" id="medicamentoNombre"
+                                    placeholder="Nombre del medicamento">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="medicamentoDosis">Dosis</label>
+                                <input type="text" id="medicamentoDosis"
+                                    placeholder="Dosis indicada">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="observacionesMedicas">Observaciones médicas</label>
+                            <textarea id="observacionesMedicas" rows="3"></textarea>
+                        </div>
+                    </section>
+
+                    <p id="errorFormulario" class="form-error" role="alert"></p>
+
+                </div>
+
+                <!-- BOTONES -->
+                <footer class="modal-footer">
+                    <button type="button" class="btn-secondary" id="cancelar">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="btn-primary" id="btnGuardar">
+                        Guardar expediente
+                    </button>
+                </footer>
+
+            </form>
+        </section>
+    </div>
+
+    <script src="/js/expedienteNino/expedienteNino.js"></script>
+
+</body>
+</html>

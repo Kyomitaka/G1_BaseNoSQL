@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Expediente del Personal - Centro Infantil Zetillal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/expedientePersonal.css">
+</head>
+
+<body>
+
+<header class="site-header">
+    <nav class="navbar">
+        <a href="/inicio" class="brand-box">
+            <span class="brand-badge">✿</span>
+            <span class="brand-text">
+                <span class="brand-name">Centro Infantil Zetillal</span>
+            </span>
+        </a>
+
+        <div class="top-nav-links">
+            <a href="/inicio" class="top-nav-link">Inicio</a>
+            <a href="/actividades" class="top-nav-link">Actividades</a>
+            <a href="/gastos" class="top-nav-link">Gastos</a>
+            <a href="/presupuestos" class="top-nav-link">Presupuestos</a>
+            <a href="/grupos" class="top-nav-link">Grupos</a>
+            <a href="/matricula" class="top-nav-link">Matrícula</a>
+            <a href="/expediente-personal" class="top-nav-link active">
+                Expediente personal
+            </a>
+        </div>
+    </nav>
+</header>
+
+<main class="page-container">
+
+    <section class="page-header">
+        <div>
+            <h2>Expediente del Personal</h2>
+            <p>
+                Administración de la información personal, académica y laboral
+                de los funcionarios.
+            </p>
+        </div>
+
+        <button class="btn-primary" id="btnNuevo" type="button">
+            + Nuevo expediente
+        </button>
+    </section>
+
+    <!-- Estadísticas -->
+    <section class="stats-row">
+
+        <div class="stat-card">
+            <p>TOTAL DE EXPEDIENTES</p>
+            <strong id="statTotal">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <p>REGISTRADOS ESTE MES</p>
+            <strong id="statMes">0</strong>
+        </div>
+
+        <div class="stat-card">
+            <p>ÚLTIMO REGISTRO</p>
+            <strong id="statUltimo">—</strong>
+        </div>
+
+    </section>
+
+    <!-- Tabla de expedientes -->
+    <section class="table-card">
+
+        <div class="table-toolbar">
+
+            <input
+                class="search-input"
+                id="buscar"
+                type="search"
+                placeholder="Buscar por nombre o identificación..."
+            >
+
+            <button class="btn-secondary" id="btnRecargar" type="button">
+                Actualizar
+            </button>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Funcionario</th>
+                        <th>Identificación</th>
+                        <th>Fecha de registro</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tablaBody">
+                    <tr>
+                        <td colspan="4">
+                            <div class="empty-state">
+                                <p>Cargando expedientes...</p>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+    </section>
+
+    <p id="mensaje" role="status" aria-live="polite"></p>
+
+</main>
+
+<!-- Modal del expediente -->
+<div class="modal-backdrop" id="modal" aria-hidden="true">
+
+    <div
+        class="modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitulo"
+    >
+
+        <div class="modal-header">
+            <h3 id="modalTitulo">Nuevo expediente</h3>
+
+            <button type="button" id="cerrarModal" aria-label="Cerrar">
+                &times;
+            </button>
+        </div>
+
+        <form id="formRegistro">
+
+            <div class="modal-body">
+
+                <input type="hidden" id="registroId">
+
+                <!-- Persona -->
+                <h4>Datos del funcionario</h4>
+
+                <div class="form-group">
+
+                    <label for="identificacion">
+                        Seleccionar funcionario
+                    </label>
+
+                    <select id="identificacion" required>
+                        <option value="">Cargando personas...</option>
+                    </select>
+
+                    <small>
+                        Los datos personales se consultan desde la colección
+                        Persona. No se duplican en Expediente_Personal.
+                    </small>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="fechaRegistro">Fecha de registro</label>
+                    <input type="date" id="fechaRegistro" required>
+                </div>
+
+                <!-- Formación académica -->
+                <h4>Formación académica</h4>
+
+                <div class="form-group">
+                    <label for="nivelAcademico">Nivel académico</label>
+                    <input type="text" id="nivelAcademico">
+                </div>
+
+                <div class="form-group">
+                    <label for="titulo">Título obtenido</label>
+                    <input type="text" id="titulo">
+                </div>
+
+                <div class="form-group">
+                    <label for="institucion">Institución educativa</label>
+                    <input type="text" id="institucion">
+                </div>
+
+                <div class="form-group">
+                    <label for="especialidad">Especialidad</label>
+                    <input type="text" id="especialidad">
+                </div>
+
+                <!-- Información laboral -->
+                <h4>Información laboral</h4>
+
+                <div class="form-group">
+                    <label for="puesto">Puesto</label>
+                    <input type="text" id="puesto">
+                </div>
+
+                <div class="form-group">
+                    <label for="area">Área de trabajo</label>
+                    <input type="text" id="area">
+                </div>
+
+                <div class="form-group">
+                    <label for="fechaIngreso">Fecha de ingreso</label>
+                    <input type="date" id="fechaIngreso">
+                </div>
+
+                <div class="form-group">
+                    <label for="experiencia">Experiencia laboral</label>
+                    <textarea id="experiencia" rows="3"></textarea>
+                </div>
+
+                <!-- Certificaciones médicas -->
+                <h4>Certificaciones médicas</h4>
+
+                <div class="form-group">
+                    <label for="certificaciones">
+                        Registros de certificaciones (JSON)
+                    </label>
+
+                    <textarea
+                        id="certificaciones"
+                        rows="4"
+                        placeholder='[{"NOMBRE":"Certificación médica","FECHA_EMISION":"2026-01-10","OBSERVACIONES":"Vigente"}]'
+                    ></textarea>
+                </div>
+
+                <!-- Antecedentes -->
+                <h4>Antecedentes</h4>
+
+                <div class="form-group">
+                    <label for="antecedentes">
+                        Registros de antecedentes (JSON)
+                    </label>
+
+                    <textarea
+                        id="antecedentes"
+                        rows="4"
+                        placeholder='[{"TIPO":"Laboral","DESCRIPCION":"Experiencia previa","FECHA":"2025-01-10"}]'
+                    ></textarea>
+                </div>
+
+                <!-- Vacunación -->
+                <h4>Registros de vacunación</h4>
+
+                <div class="form-group">
+                    <label for="vacunacion">
+                        Registros de vacunación (JSON)
+                    </label>
+
+                    <textarea
+                        id="vacunacion"
+                        rows="4"
+                        placeholder='[{"VACUNA":"Influenza","FECHA":"2026-01-10","OBSERVACIONES":"Dosis registrada"}]'
+                    ></textarea>
+                </div>
+
+                <p id="errorFormulario" role="alert"></p>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="btn-secondary"
+                    id="cancelar"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    type="submit"
+                    class="btn-primary"
+                    id="btnGuardar"
+                >
+                    Guardar expediente
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="/js/expedientePersonal/expedientePersonal.js"></script>
+
+</body>
+</html>
