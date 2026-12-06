@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comunicaciones — Centro Infantil Zetillal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/comunicaciones.css">
+</head>
+<body>
+<header class="site-header">
+    <nav class="navbar" aria-label="Navegación principal">
+        <a href="/inicio" class="brand-box">
+            <span class="brand-badge" aria-hidden="true">✿</span>
+            <span class="brand-text"><span class="brand-name">Centro Infantil Zetillal</span></span>
+        </a>
+        <div class="top-nav-links">
+            <a href="/inicio" class="top-nav-link">Inicio</a>
+            <a href="/actividades" class="top-nav-link">Actividades</a>
+            <a href="/gastos" class="top-nav-link">Gastos</a>
+            <a href="/presupuestos" class="top-nav-link">Presupuestos</a>
+            <a href="/grupos" class="top-nav-link">Grupos</a>
+            <a href="/matricula" class="top-nav-link">Matrícula</a>
+            <a href="/expediente-personal" class="top-nav-link">Expediente personal</a>
+            <a href="/expediente-nino" class="top-nav-link">Expediente del Niño</a>
+            <a href="/asistencia" class="top-nav-link">Asistencia</a>
+            <a href="/comunicaciones" class="top-nav-link active">Comunicaciones</a>
+        </div>
+    </nav>
+</header>
+
+<main class="page-container">
+    <section class="page-header">
+        <div>
+            <span class="eyebrow">ADMINISTRACIÓN</span>
+            <h1>Comunicaciones con los padres</h1>
+            <p>Registra y consulta los avisos, reuniones y mensajes relacionados con los niños.</p>
+        </div>
+        <button class="btn-primary" id="btnNueva" type="button">+ Nueva comunicación</button>
+    </section>
+
+    <section class="stats-row">
+        <article class="stat-card"><p>TOTAL DE COMUNICACIONES</p><strong id="statTotal">0</strong></article>
+        <article class="stat-card"><p>PENDIENTES</p><strong id="statPendientes">0</strong></article>
+        <article class="stat-card"><p>ENVIADAS / LEÍDAS</p><strong id="statFinalizadas">0</strong></article>
+    </section>
+
+    <section class="table-card">
+        <div class="card-heading">
+            <div>
+                <h2>Historial de comunicaciones</h2>
+                <p>Consulta, actualiza y administra las comunicaciones registradas.</p>
+            </div>
+            <button class="btn-secondary" id="btnActualizar" type="button">Actualizar</button>
+        </div>
+        <div class="table-toolbar">
+            <input class="search-input" id="buscar" type="search" placeholder="Buscar por niño, asunto o destinatario...">
+            <select class="filter-select" id="filtroEstado">
+                <option value="">Todos los estados</option>
+                <option value="Pendiente">Pendiente</option>
+                <option value="Enviada">Enviada</option>
+                <option value="Leída">Leída</option>
+            </select>
+        </div>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Niño</th><th>Asunto</th><th>Tipo</th><th>Medio</th><th>Fecha</th><th>Estado</th><th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaBody">
+                    <tr><td colspan="7"><div class="empty-state">Cargando comunicaciones...</div></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <p id="mensaje" role="status" aria-live="polite"></p>
+</main>
+
+<div class="modal-backdrop" id="modal" aria-hidden="true">
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+        <header class="modal-header">
+            <div><span class="eyebrow">REGISTRO</span><h2 id="modalTitulo">Nueva comunicación</h2></div>
+            <button class="close-button" id="cerrarModal" type="button" aria-label="Cerrar">&times;</button>
+        </header>
+        <form id="formComunicacion">
+            <div class="modal-body">
+                <input type="hidden" id="comunicacionId">
+                <section class="form-section">
+                    <h3>1. Información del niño</h3>
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label for="nino">Niño *</label>
+                            <select id="nino" required><option value="">Cargando niños...</option></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tipo">Tipo de comunicación *</label>
+                            <select id="tipo" required>
+                                <option value="Aviso">Aviso</option><option value="Circular">Circular</option>
+                                <option value="Reunión">Reunión</option><option value="Actividad">Actividad</option>
+                                <option value="Incidente">Incidente</option><option value="Otro">Otro</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="fecha">Fecha de comunicación *</label>
+                            <input id="fecha" type="date" required>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="form-section">
+                    <h3>2. Detalle del mensaje</h3>
+                    <div class="form-group">
+                        <label for="asunto">Asunto *</label>
+                        <input id="asunto" maxlength="150" required placeholder="Ej. Reunión de padres">
+                    </div>
+                    <div class="form-group">
+                        <label for="mensajeTexto">Mensaje *</label>
+                        <textarea id="mensajeTexto" rows="5" maxlength="3000" required placeholder="Escriba el contenido de la comunicación..."></textarea>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="destinatario">Destinatario *</label>
+                            <select id="destinatario" required>
+                                <option>Encargado principal</option><option>Todos los encargados</option><option>Personalizado</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="nombreDestinatario">Nombre del destinatario</label>
+                            <input id="nombreDestinatario" maxlength="150" placeholder="Opcional">
+                        </div>
+                        <div class="form-group">
+                            <label for="medio">Medio utilizado *</label>
+                            <select id="medio" required>
+                                <option>Presencial</option><option>Teléfono</option><option>Correo electrónico</option><option>WhatsApp</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="estado">Estado *</label>
+                            <select id="estado" required>
+                                <option>Pendiente</option><option>Enviada</option><option>Leída</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="funcionario">Funcionario responsable</label>
+                            <input id="funcionario" maxlength="150" placeholder="Nombre de quien registra la comunicación">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="observaciones">Observaciones</label>
+                            <textarea id="observaciones" rows="3" maxlength="1000" placeholder="Información adicional (opcional)"></textarea>
+                        </div>
+                    </div>
+                </section>
+                <p id="errorFormulario" role="alert"></p>
+            </div>
+            <footer class="modal-footer">
+                <button class="btn-secondary" id="cancelar" type="button">Cancelar</button>
+                <button class="btn-primary" id="btnGuardar" type="submit">Guardar comunicación</button>
+            </footer>
+        </form>
+    </section>
+</div>
+<script src="/js/comunicaciones/comunicaciones.js"></script>
+</body>
+</html>

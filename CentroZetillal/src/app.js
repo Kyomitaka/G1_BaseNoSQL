@@ -14,6 +14,7 @@ const usuarioRoutes = require('./routes/usuarioRoutes');
 const entidadEstatalRoutes = require('./routes/entidadEstatalRoutes');
 const expedientePersonalRoutes = require('./routes/expedientePersonalRoutes');
 const expedienteNinoRoutes = require('./routes/expedienteNinoRoutes');
+const comunicacionRoutes = require('./routes/comunicacionRoutes');
 
 const app = express();
 connectDB();
@@ -32,6 +33,7 @@ app.use('/api', usuarioRoutes);
 app.use('/api', entidadEstatalRoutes);
 app.use('/api', expedientePersonalRoutes);
 app.use('/api/expediente-nino', expedienteNinoRoutes);
+app.use('/api/comunicaciones', comunicacionRoutes);
 
 app.get('/', (req, res) => res.redirect('/inicio'));
 
@@ -47,7 +49,7 @@ app.get('/grupos', (req, res) => res.sendFile(path.join(__dirname, 'views', 'gru
 app.get('/matricula', (req, res) => res.sendFile(path.join(__dirname, 'views', 'matricula', 'matricula.html')));
 app.get('/expediente-personal', (req, res) => res.sendFile(path.join(__dirname, 'views', 'expedientePersonal.html')));
 app.get('/expediente-nino', (req, res) =>res.sendFile(path.join(__dirname, 'views', 'expedienteNino.html')));
-
+app.get('/comunicaciones', (req, res) => {res.sendFile(path.join(__dirname, 'views', 'comunicaciones.html'));});
 app.get('/asistencia', (req, res) => res.sendFile(path.join(__dirname, 'views', 'asistencia', 'asistencia.html')));
 app.get('/asistencia/nueva', (req, res) => res.sendFile(path.join(__dirname, 'views', 'asistencia', 'nueva_asistencia.html')));
 
