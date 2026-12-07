@@ -4,10 +4,13 @@
 
     const API = '/api/matricula';
     const API_GRUPOS = '/api/matricula/grupos-disponibles';
+    const API_NINOS = '/api/expediente-nino';
+
     const $ = id => document.getElementById(id);
 
     let registros = [];
     let grupos = [];
+    let ninos = [];
 
     const esc = valor => String(valor ?? '').replace(/[&<>"']/g, caracter => ({
         '&': '&amp;',
@@ -22,24 +25,85 @@
         $('mensaje').style.color = error ? '#b91c1c' : '#166534';
     }
 
-    async function cargarGrupos() {
+    function obtenerArray(resultado) {
+        if (Array.isArray(resultado)) return resultado;
+        if (resultado && Array.isArray(resultado.data)) return resultado.data;
+        return [];
+    }
+
+    async function cargarGrupos(idGrupoActual = null) {
         const respuesta = await fetch(API_GRUPOS);
 
         if (!respuesta.ok) {
-            throw new Error('No se pudieron cargar los grupos disponibles.');
+            throw new Error('No se pudieron cargar los grupos.');
         }
 
-        grupos = await respuesta.json();
+        grupos = obtenerArray(await respuesta.json());
 
         $('grupo').innerHTML =
             '<option value="">Seleccione un grupo</option>' +
-            grupos.map(grupo => `
-                <option value="${esc(grupo.ID_GRUPO)}">
-                    ${esc(grupo.NOMBRE)} - ${esc(
-                        grupo.CUPOS_DISPONIBLES ?? grupo.CAPACIDAD
-                    )} cupos disponibles
-                </option>
-            `).join('');
+            grupos.map(grupo => {
+                const disponibles = Number(grupo.CUPOS_DISPONIBLES ?? 0);
+                const esActual = Number(grupo.ID_GRUPO) === Number(idGrupoActual);
+                const deshabilitado = disponibles < 1 && !esActual;
+
+                return `
+                    <option value="${esc(grupo.ID_GRUPO)}"
+                        ${deshabilitado ? 'disabled' : ''}>
+                        ${esc(grupo.NOMBRE)} -
+                        ${disponibles} cupos disponibles
+                    </option>
+                `;
+            }).join('');
+    }
+
+    async function cargarNinos(idNinoActual = null) {
+        const respuesta = await fetch(API_NINOS);
+
+        if (!respuesta.ok) {
+            throw new Error('No se pudieron cargar los expedientes de los niños.');
+        }
+
+        const resultado = await respuesta.json();
+
+        if (resultado.success === false) {
+            throw new Error(resultado.message || 'Error al consultar los niños.');
+        }
+
+        ninos = obtenerArray(resultado);
+
+        const matriculados = registros
+            .filter(m => m.ID_EXPEDIENTE_NINO)
+            .filter(m => String(m.ID_EXPEDIENTE_NINO) !== String(idNinoActual))
+            .map(m => String(m.ID_EXPEDIENTE_NINO));
+
+        const disponibles = ninos.filter(nino =>
+            !matriculados.includes(String(nino._id))
+        );
+
+        $('nino').innerHTML =
+            '<option value="">Seleccione un niño</option>' +
+            disponibles.map(nino => {
+                const persona = nino.PERSONA || {};
+
+                const nombre = [
+                    persona.NOMBRE,
+                    persona.PRIMER_APELLIDO,
+                    persona.SEGUNDO_APELLIDO
+                ].filter(Boolean).join(' ');
+
+                return `
+                    <option value="${esc(nino._id)}">
+                        ${esc(nombre || 'Nombre no disponible')}
+                        - ${esc(nino.IDENTIFICACION)}
+                    </option>
+                `;
+            }).join('');
+
+        if (disponibles.length === 0) {
+            $('nino').innerHTML =
+                '<option value="">No hay niños disponibles</option>';
+        }
     }
 
     function nombreGrupo(id) {
@@ -50,40 +114,63 @@
         return grupo ? grupo.NOMBRE : 'Grupo no encontrado';
     }
 
+    function nombreNino(matricula) {
+        const persona = matricula.NINO?.PERSONA;
+
+        if (!persona) return 'No registrada';
+
+        const nombre = [
+            persona.NOMBRE,
+            persona.PRIMER_APELLIDO,
+            persona.SEGUNDO_APELLIDO
+        ].filter(Boolean).join(' ');
+
+        return nombre || 'No registrada';
+    }
+
     function pintar() {
         const busqueda = $('buscar').value.toLowerCase();
 
-        const filtrados = registros.filter(matricula =>
-            nombreGrupo(matricula.ID_GRUPO).toLowerCase().includes(busqueda) ||
-            String(matricula._id).toLowerCase().includes(busqueda)
-        );
+        const filtrados = registros.filter(matricula => {
+            const nombre = nombreNino(matricula).toLowerCase();
+            const identificacion = String(
+                matricula.IDENTIFICACION || ''
+            ).toLowerCase();
+
+            return (
+                nombre.includes(busqueda) ||
+                identificacion.includes(busqueda) ||
+                nombreGrupo(matricula.ID_GRUPO).toLowerCase().includes(busqueda)
+            );
+        });
 
         $('tablaBody').innerHTML = filtrados.length
             ? filtrados.map(matricula => `
                 <tr>
                     <td>${esc(nombreGrupo(matricula.ID_GRUPO))}</td>
 
-                    <td>No registrada</td>
+                    <td>
+                        ${esc(nombreNino(matricula))}
+                        <br>
+                        ${esc(matricula.IDENTIFICACION || '')}
+                    </td>
 
                     <td>
                         ${matricula.FECHA_MATRICULA
-                            ? new Date(matricula.FECHA_MATRICULA).toLocaleDateString('es-CR')
+                            ? new Date(matricula.FECHA_MATRICULA)
+                                .toLocaleDateString('es-CR')
                             : '—'}
                     </td>
 
-                    <td>${esc(matricula.CUPO_ASIGNADO)}</td>
+                    <td>${esc(matricula.CUPO_ASIGNADO ?? 1)}</td>
 
                     <td>
-                        <button
-                            class="small"
-                            type="button"
+                        <button class="small" type="button"
                             data-edit="${esc(matricula._id)}">
                             Editar
                         </button>
 
-                        <button
-                            class="small btn-cancelar"
-                            type="button"
+                        <button class="small btn-cancelar" type="button"
                             data-delete="${esc(matricula._id)}">
                             Eliminar
                         </button>
@@ -104,7 +191,7 @@
 
         $('statCupos').textContent = registros.reduce(
             (total, matricula) =>
-                total + Number(matricula.CUPO_ASIGNADO || 0),
+                total + Number(matricula.CUPO_ASIGNADO || 1),
             0
         );
 
@@ -113,15 +200,15 @@
 
     async function cargar() {
         try {
-            await cargarGrupos();
-
             const respuesta = await fetch(API);
 
             if (!respuesta.ok) {
                 throw new Error(`HTTP ${respuesta.status}`);
             }
 
-            registros = await respuesta.json();
+            registros = obtenerArray(await respuesta.json());
+
+            await cargarGrupos();
 
             pintar();
 
@@ -130,7 +217,7 @@
         }
     }
 
-    function abrir(matricula = null) {
+    async function abrir(matricula = null) {
         $('formRegistro').reset();
 
         $('registroId').value = matricula ? matricula._id : '';
@@ -141,18 +228,23 @@
 
         $('errorFormulario').textContent = '';
 
-        $('cuposAsignados').value = matricula
-            ? matricula.CUPO_ASIGNADO
-            : 1;
+        await cargarGrupos(matricula?.ID_GRUPO);
+
+        await cargarNinos(matricula?.ID_EXPEDIENTE_NINO);
 
         if (matricula) {
             $('grupo').value = String(matricula.ID_GRUPO);
+
+            if (matricula.ID_EXPEDIENTE_NINO) {
+                $('nino').value = String(matricula.ID_EXPEDIENTE_NINO);
+            }
 
             $('fechaMatricula').value = matricula.FECHA_MATRICULA
                 ? String(matricula.FECHA_MATRICULA).substring(0, 10)
                 : '';
         } else {
             const hoy = new Date();
+
             $('fechaMatricula').value = [
                 hoy.getFullYear(),
                 String(hoy.getMonth() + 1).padStart(2, '0'),
@@ -171,8 +263,7 @@
 
     $('btnNuevo').addEventListener('click', async () => {
         try {
-            await cargarGrupos();
-            abrir();
+            await abrir();
         } catch (error) {
             msg(error.message, true);
         }
@@ -187,9 +278,7 @@
     $('cancelar').addEventListener('click', cerrar);
 
     $('modal').addEventListener('click', evento => {
-        if (evento.target === $('modal')) {
-            cerrar();
-        }
+        if (evento.target === $('modal')) cerrar();
     });
 
     $('tablaBody').addEventListener('click', async evento => {
@@ -205,7 +294,13 @@
                 x => String(x._id) === idEditar
             );
 
-            if (matricula) abrir(matricula);
+            if (matricula) {
+                try {
+                    await abrir(matricula);
+                } catch (error) {
+                    msg(error.message, true);
+                }
+            }
         }
 
         if (idEliminar && confirm('¿Deseas eliminar esta matrícula?')) {
@@ -217,7 +312,7 @@
                 const datos = await respuesta.json();
 
                 if (!respuesta.ok) {
-                    throw new Error(datos.error || 'No se pudo eliminar.');
+                    throw new Error(datos.error || datos.message || 'No se pudo eliminar.');
                 }
 
                 msg('Matrícula eliminada correctamente.');
@@ -236,19 +331,14 @@
         const id = $('registroId').value;
 
         const data = {
+            ID_EXPEDIENTE_NINO: $('nino').value,
             ID_GRUPO: Number($('grupo').value),
-            CUPO_ASIGNADO: Number($('cuposAsignados').value),
             FECHA_MATRICULA: $('fechaMatricula').value
         };
 
-        if (
-            !data.ID_GRUPO ||
-            !Number.isInteger(data.CUPO_ASIGNADO) ||
-            data.CUPO_ASIGNADO <= 0 ||
-            !data.FECHA_MATRICULA
-        ) {
+        if (!data.ID_EXPEDIENTE_NINO || !data.ID_GRUPO || !data.FECHA_MATRICULA) {
             $('errorFormulario').textContent =
-                'Completa los campos correctamente.';
+                'Selecciona un niño, un grupo y una fecha de matrícula.';
 
             return;
         }
@@ -258,11 +348,9 @@
                 id ? `${API}/${id}` : API,
                 {
                     method: id ? 'PUT' : 'POST',
-
                     headers: {
                         'Content-Type': 'application/json'
                     },
-
                     body: JSON.stringify(data)
                 }
             );
@@ -270,15 +358,16 @@
             const datos = await respuesta.json();
 
             if (!respuesta.ok) {
-                throw new Error(datos.error || 'No se pudo guardar la matrícula.');
+                throw new Error(
+                    datos.error || datos.message || 'No se pudo guardar la matrícula.'
+                );
             }
 
             cerrar();
 
-            msg(
-                id
-                    ? 'Matrícula actualizada correctamente.'
-                    : 'Matrícula registrada correctamente.'
+            msg(id
+                ? 'Matrícula actualizada correctamente.'
+                : 'Matrícula registrada correctamente.'
             );
 
             await cargar();
