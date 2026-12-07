@@ -176,7 +176,7 @@ main {
 /* ─── STATS CARDS ─── */
 .stats-row {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 16px;
     margin-bottom: 24px;
 }
@@ -425,7 +425,13 @@ tbody td {
 .actions-cell {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 6px;
+}
+
+.actions-cell .btn-primary {
+    padding: 6px 10px;
+    font-size: 0.75rem;
 }
 
 .btn-action {
@@ -581,7 +587,7 @@ tbody td {
     .table-footer { flex-direction: column; align-items: center; }
 }
 
-/* Nueva Asistencia */
+/* Nuevo Usuario */
 #formNuevaUsuario .detail-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -658,7 +664,7 @@ tbody td {
     }
 }
 
-/* Modal Ver Asistencia */
+/* Modal Ver Usuario */
 .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -813,7 +819,7 @@ tbody td {
     }
 }
 
-/* Modal Editar Asistencia */
+/* Modal Editar Usuario */
 .modal-edit-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -966,7 +972,8 @@ tbody td {
         padding: 20px 16px;
     }
 }
-/* Formulario de asistencia */
+
+/* Formulario de usuario */
 .detail-body {
     padding: 20px;
 }
@@ -976,7 +983,3 @@ tbody td {
         padding: 16px;
     }
 }
-
-@media (min-width: 1101px) { .stats-row { grid-template-columns: repeat(4, 1fr); } }
-.actions-cell { display:flex; flex-wrap:wrap; gap:6px; }
-.actions-cell .btn-primary { padding:6px 10px; font-size:.75rem; }

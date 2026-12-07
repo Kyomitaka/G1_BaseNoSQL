@@ -68,3 +68,59 @@ tbody tr:last-child td{border-bottom:0}
 #errorFormulario{color:#b91c1c;font-weight:700;margin-top:8px}
 @media(max-width:1100px){.navbar{align-items:flex-start;flex-direction:column}.top-nav-links{gap:5px}.top-nav-link{padding:8px 11px;font-size:.85rem}}
 @media(max-width:700px){body{padding:14px}.stats-row{grid-template-columns:1fr}.page-header{align-items:flex-start;flex-direction:column}.form-grid{grid-template-columns:1fr}.full-width{grid-column:auto}.modal-backdrop{padding:8px}.modal-body{padding:14px}.form-section{padding:13px}.modal-footer{flex-direction:column;padding:0 14px 14px}.modal-footer button{width:100%}}
+
+/* ─── FOOTER INSTITUCIONAL ─── */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.site-footer {
+    flex-shrink: 0;
+    margin-top: auto;
+    padding: 28px 24px 8px;
+    text-align: center;
+}
+
+.site-footer-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.site-footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.3;
+}
+
+.site-footer-location {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--blue-dark);
+    line-height: 1.4;
+}
+
+.site-footer-copy {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--text-light);
+    line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+    .site-footer {
+        margin-left: -16px;
+        margin-right: -16px;
+        margin-bottom: -16px;
+        padding: 20px 16px;
+    }
+}

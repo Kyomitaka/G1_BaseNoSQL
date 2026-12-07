@@ -18,27 +18,36 @@
 <body>
 
 <header class="site-header">
-    <nav class="navbar">
-        <a href="/inicio" class="brand-box">
-            <span class="brand-badge">✿</span>
-            <span class="brand-text">
-                <span class="brand-name">Centro Infantil Zetillal</span>
-            </span>
-        </a>
-
-        <div class="top-nav-links">
-            <a href="/inicio" class="top-nav-link">Inicio</a>
-            <a href="/actividades" class="top-nav-link">Actividades</a>
-            <a href="/gastos" class="top-nav-link">Gastos</a>
-            <a href="/presupuestos" class="top-nav-link">Presupuestos</a>
-            <a href="/grupos" class="top-nav-link">Grupos</a>
-            <a href="/matricula" class="top-nav-link">Matrícula</a>
-            <a href="/expediente-personal" class="top-nav-link active">
-                Expediente personal
+        <nav class="navbar" aria-label="Navegación principal">
+            <a href="/inicio" class="brand-box">
+                <span class="brand-badge" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                        <polyline points="9 22 9 12 15 12 15 22" />
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <span class="brand-name">Centro Infantil Zetillal</span>
+                </span>
             </a>
-        </div>
-    </nav>
-</header>
+
+            <div class="top-nav-links">
+                <a href="/inicio" class="top-nav-link">Inicio</a>
+                <a href="/usuario" class="top-nav-link">Usuarios</a>
+                <a href="/persona" class="top-nav-link">Persona</a>
+                <a href="/expediente-personal" class="top-nav-link active">Expediente personal</a>
+                <a href="/expediente-nino" class="top-nav-link">Expediente del Niño</a>
+                <a href="/matricula" class="top-nav-link">Matrícula</a>
+                <a href="/grupos" class="top-nav-link">Grupos</a>
+                <a href="/asistencia" class="top-nav-link">Asistencia</a>
+                <a href="/actividades" class="top-nav-link">Actividades</a>
+                <a href="/entidadEstatal" class="top-nav-link">Entidades Estatales</a>
+                <a href="/presupuestos" class="top-nav-link">Presupuestos</a>
+                <a href="/gastos" class="top-nav-link">Gastos</a>
+		        <a href="/comunicaciones" class="top-nav-link">Comunicaciones</a>
+            </div>
+        </nav>
+    </header>
 
 <main class="page-container">
 
@@ -293,6 +302,14 @@
     </div>
 
 </div>
+
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <p class="site-footer-brand">Centro Infantil Zetillal</p>
+            <p class="site-footer-location">Ipís, Goicoechea · San José</p>
+            <p class="site-footer-copy">&copy; 2026 Todos los derechos reservados.</p>
+        </div>
+    </footer>
 
 <script src="/js/expedientePersonal/expedientePersonal.js"></script>
 

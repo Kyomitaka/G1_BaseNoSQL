@@ -29,6 +29,20 @@
     function boton(texto, clase, fn) {
         var b = document.createElement('button'); b.type = 'button'; b.className = clase; b.textContent = texto; b.addEventListener('click', fn); return b;
     }
+    function botonIcono(titulo, clase, svgHtml, fn) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn-action ' + clase;
+        b.title = titulo;
+        b.setAttribute('aria-label', titulo);
+        b.innerHTML = svgHtml;
+        b.addEventListener('click', fn);
+        return b;
+    }
+    var svgEditar = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>';
+    var svgRol = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>';
+    var svgEliminar = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>';
+
     function render() {
         var q = search.value.trim().toLowerCase();
         var lista = registros.filter(function (r) { return campos.some(function (k) { return String(r[k] || '').toLowerCase().includes(q); }) && (!roleFilter || !roleFilter.value || r.ROL === roleFilter.value); });
@@ -40,9 +54,9 @@
             var tr = document.createElement('tr');
             campos.forEach(function (k) { var td = document.createElement('td'); td.textContent = r[k] || '-'; tr.appendChild(td); });
             var td = document.createElement('td'); td.className = 'actions-cell';
-            td.appendChild(boton('Editar', 'btn-primary', function () { seleccionado = r; camposEdit.forEach(function (k) { document.getElementById('edit' + k).value = k === 'CONTRASENA' ? '' : (r[k] || ''); }); modal('modalEdit', true); }));
-            td.appendChild(boton("Asignar rol", "btn-primary", function () { seleccionado = r; document.getElementById("roleValue").value = r.ROL || ""; modal("modalRole", true); }));
-            td.appendChild(boton('Eliminar', 'btn-primary btn-danger-confirm', function () { seleccionado = r; document.getElementById('deleteName').textContent = r.USERNAME; modal('modalDelete', true); }));
+            td.appendChild(botonIcono('Editar', 'btn-edit', svgEditar, function () { seleccionado = r; camposEdit.forEach(function (k) { document.getElementById('edit' + k).value = k === 'CONTRASENA' ? '' : (r[k] || ''); }); modal('modalEdit', true); }));
+            td.appendChild(botonIcono('Asignar rol', 'btn-view', svgRol, function () { seleccionado = r; document.getElementById("roleValue").value = r.ROL || ""; modal("modalRole", true); }));
+            td.appendChild(botonIcono('Eliminar', 'btn-cancelar', svgEliminar, function () { seleccionado = r; document.getElementById('deleteName').textContent = r.USERNAME; modal('modalDelete', true); }));
             tr.appendChild(td); tbody.appendChild(tr);
         });
         if (!lista.length) { var tr = tbody.insertRow(); var td = tr.insertCell(); td.colSpan = campos.length + 1; td.textContent = 'No se encontraron registros.'; }

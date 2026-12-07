@@ -1,5 +1,7 @@
 const mongoose = require('mongoose');
+
 const personaSchema = new mongoose.Schema({
+  IDENTIFICACION: String,
   TIPO_IDENTIFICACION: String,
   NOMBRE: String,
   PRIMER_APELLIDO: String,
@@ -10,4 +12,5 @@ const personaSchema = new mongoose.Schema({
   TIPO_SANGRE: String,
   NACIONALIDAD: String
 }, { collection: 'Persona', strict: false });
+
 module.exports = mongoose.model('Persona', personaSchema);
