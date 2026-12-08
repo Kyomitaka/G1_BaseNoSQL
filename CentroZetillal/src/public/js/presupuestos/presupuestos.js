@@ -8,6 +8,7 @@
 
     let registros = [];
     let entidades = [];
+    let errorEntidades = '';
     let pagina = 1;
     let idPorEliminar = null;
 
@@ -26,7 +27,27 @@
         return '₡' + Number(monto || 0).toLocaleString('es-CR');
     }
 
-    /* ─── Alertas y modales (mismo comportamiento que usuarios) ─── */
+    function idEntidadDe(presupuesto) {
+        const ref = presupuesto.ID_ENTIDAD_ESTATAL;
+
+        if (!ref) return '';
+
+        return String(typeof ref === 'object' ? (ref._id ?? '') : ref);
+    }
+
+    function nombreEntidad(presupuesto) {
+        if (presupuesto.ENTIDAD_ESTATAL) return presupuesto.ENTIDAD_ESTATAL;
+
+        const ref = presupuesto.ID_ENTIDAD_ESTATAL;
+
+        if (!ref) return 'No asociada';
+
+        if (typeof ref === 'object' && ref.NOMBRE) return ref.NOMBRE;
+
+        const entidad = entidades.find(e => String(e._id) === idEntidadDe(presupuesto));
+
+        return entidad ? entidad.NOMBRE : 'No asociada';
+    }
 
     function mostrarMensaje(texto, error = false) {
         $('alertSuccess').style.display = 'none';
@@ -79,7 +100,7 @@
         const busqueda = $('buscar').value.toLowerCase().trim();
 
         const filtrados = registros.filter(presupuesto => {
-            const entidad = presupuesto.ENTIDAD_ESTATAL || '';
+            const entidad = nombreEntidad(presupuesto);
 
             return [
                 entidad,
@@ -103,7 +124,7 @@
         $('tablaBody').innerHTML = visibles.length
             ? visibles.map(p => `
                 <tr>
-                    <td>${esc(p.ENTIDAD_ESTATAL || 'No asociada')}</td>
+                    <td>${esc(nombreEntidad(p))}</td>
                     <td>
                         <span class="tipo-fondo">
                             ${esc(p.TIPO_FONDO)}
@@ -163,12 +184,13 @@
             throw new Error('No se pudieron cargar las entidades estatales.');
         }
 
-        entidades = await respuesta.json();
+        const datos = await respuesta.json();
+        entidades = Array.isArray(datos) ? datos : (Array.isArray(datos?.data) ? datos.data : []);
 
         $('entidadEstatal').innerHTML =
             '<option value="">Sin entidad asociada</option>' +
             entidades.map(entidad => `
-                <option value="${esc(entidad.NOMBRE)}">
+                <option value="${esc(entidad._id)}">
                     ${esc(entidad.NOMBRE)}
                 </option>
             `).join('');
@@ -190,7 +212,9 @@
 
             try {
                 await cargarEntidades();
+                errorEntidades = '';
             } catch (error) {
+                errorEntidades = error.message;
                 console.warn(error.message);
             }
 
@@ -204,7 +228,7 @@
         }
     }
 
-    function abrir(presupuesto = null) {
+    async function abrir(presupuesto = null) {
         $('formRegistro').reset();
 
         $('registroId').value = presupuesto ? presupuesto._id : '';
@@ -215,11 +239,31 @@
 
         $('errorFormulario').textContent = '';
 
+        if (!entidades.length) {
+            try {
+                await cargarEntidades();
+                errorEntidades = '';
+            } catch (error) {
+                errorEntidades = error.message;
+            }
+        }
+
+        if (errorEntidades) {
+            $('errorFormulario').textContent = errorEntidades;
+        }
+
         if (presupuesto) {
+            const idEntidad = idEntidadDe(presupuesto);
+
+            if (idEntidad &&
+                ![...$('entidadEstatal').options].some(o => o.value === idEntidad)) {
+                $('entidadEstatal').add(new Option(nombreEntidad(presupuesto), idEntidad));
+            }
+
             $('monto').value = presupuesto.MONTO ?? '';
             $('tipoFondo').value = presupuesto.TIPO_FONDO || '';
             $('descripcion').value = presupuesto.DESCRIPCION || '';
-            $('entidadEstatal').value = presupuesto.ENTIDAD_ESTATAL || '';
+            $('entidadEstatal').value = idEntidad;
 
             $('fecha').value = presupuesto.FECHA
                 ? String(presupuesto.FECHA).substring(0, 10)
@@ -339,7 +383,7 @@
             TIPO_FONDO: $('tipoFondo').value,
             DESCRIPCION: $('descripcion').value.trim(),
             FECHA: $('fecha').value,
-            ENTIDAD_ESTATAL: $('entidadEstatal').value
+            ID_ENTIDAD_ESTATAL: $('entidadEstatal').value || null
         };
 
         const tiposPermitidos = [
