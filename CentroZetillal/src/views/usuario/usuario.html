@@ -128,8 +128,12 @@
         <select id="roleFilter" class="filter-select">
           <option value="">Todos los roles</option>
           <option>Administrador</option>
+          <option>Director</option>
           <option>Docente</option>
           <option>Encargado</option>
+          <option>Secretario</option>
+          <option>Contador</option>
+          <option>Asistente</option>
         </select>
         <button id="refresh" class="btn-primary">Actualizar</button>
         <select id="perPageSelect" class="filter-select">
@@ -184,6 +188,19 @@
             <label for="editCONTRASENA" class="modal-field-label">Contraseña</label>
             <input id="editCONTRASENA" name="CONTRASENA" type="password" class="modal-field-input" autocomplete="new-password">
           </div>
+          <div class="modal-info-item">
+            <label for="editROL" class="modal-field-label">Rol</label>
+            <select id="editROL" name="ROL" class="modal-field-input" required>
+              <option value="">Selecciona un rol</option>
+              <option>Administrador</option>
+              <option>Director</option>
+              <option>Docente</option>
+              <option>Encargado</option>
+              <option>Secretario</option>
+              <option>Contador</option>
+              <option>Asistente</option>
+            </select>
+          </div>
         </div>
         <div class="modal-edit-actions">
           <button type="submit" class="btn-primary">Guardar cambios</button>
@@ -209,34 +226,6 @@
         <div class="modal-edit-actions">
           <button type="submit" class="btn-primary btn-danger-confirm">Eliminar</button>
           <button type="button" class="btn-primary" data-close="modalDelete">Cancelar</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal Asignar Rol -->
-  <div class="modal-backdrop" id="modalRole" style="display:none" aria-hidden="true">
-    <div class="modal-card modal-card-sm" role="dialog" aria-modal="true" aria-label="Asignar rol">
-      <div class="modal-header">
-        <div>
-          <h3>Asignar rol</h3>
-          <p>Selecciona el rol para el usuario</p>
-        </div>
-        <button type="button" class="modal-close" data-close="modalRole" aria-label="Cerrar modal">&times;</button>
-      </div>
-      <form id="formRole" class="modal-body">
-        <div class="modal-info-item">
-          <label for="roleValue" class="modal-field-label">Rol</label>
-          <select id="roleValue" class="modal-field-input" required>
-            <option value="">Selecciona un rol</option>
-            <option>Administrador</option>
-            <option>Docente</option>
-            <option>Encargado</option>
-          </select>
-        </div>
-        <div class="modal-edit-actions">
-          <button type="submit" class="btn-primary">Asignar rol</button>
-          <button type="button" class="btn-primary" data-close="modalRole">Cancelar</button>
         </div>
       </form>
     </div>

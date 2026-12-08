@@ -2,7 +2,6 @@ const express = require('express');
 const router = express.Router();
 const usuarioController = require('../controllers/usuarioController');
 
-router.put('/usuario/:username/rol', usuarioController.asignarRol);
 router.get('/usuario/rol/:descripcion', usuarioController.getUsuariosPorRol);
 
 router.post('/usuario', usuarioController.createUsuario);

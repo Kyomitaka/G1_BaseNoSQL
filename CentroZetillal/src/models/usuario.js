@@ -4,6 +4,7 @@ const usuarioSchema = new mongoose.Schema({
     EMAIL: String,
     USERNAME: String,
     CONTRASENA: String,
+    ROL: String,
     FECHA_REGISTRO: Date
 }, {collection: 'Usuario'});
 

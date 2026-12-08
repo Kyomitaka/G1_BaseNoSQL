@@ -1,6 +1,5 @@
 const mongoose = require('mongoose');
 const Usuario = require('../models/usuario');
-const Roles = require('../models/roles');
 
 class UsuarioService {
 
@@ -9,8 +8,9 @@ class UsuarioService {
     }
 
     async createUsuario(data) {
-        const usuarios = new Usuario(data);
-        const usuario = await usuarios.save();
+        const usuario = new Usuario(data);
+        await usuario.save();
+
         return await Usuario.findById(usuario._id).select('-CONTRASENA');
     }
 
@@ -20,62 +20,27 @@ class UsuarioService {
 
     async getUsuario(username) {
         return await Usuario.aggregate([
-            {
-                $match: {
-                    USERNAME: username
-                }
-            },
-            {
-                $project: {
-                    CONTRASENA: 0
-                }
-            }
+            {$match: {USERNAME: username}},
+            {$project: {CONTRASENA: 0}}
         ]);
     }
 
     async updateUsuarios(id, data) {
         if (!this.isValidId(id)) return null;
 
-        return await Usuario.findByIdAndUpdate(id, data, {
-            new: true,
-            runValidators: true
-        }).select('-CONTRASENA');
+        return await Usuario.findByIdAndUpdate(id, data, {new: true, runValidators: true}).select('-CONTRASENA');
     }
 
     async deleteUsuarios(id) {
         if (!this.isValidId(id)) return null;
+
         return await Usuario.findByIdAndDelete(id).select('-CONTRASENA');
-    }
-
-    async asignarRol(username, descripcion) {
-        const rol = await Roles.findOne({
-            DESCRIPCION: descripcion
-        });
-
-        if (!rol) return null;
-
-        return await Usuario.findOneAndUpdate(
-            { USERNAME: username },
-            { ROL: descripcion },
-            {
-                new: true,
-                runValidators: true
-            }
-        ).select('-CONTRASENA');
     }
 
     async getUsuariosPorRol(descripcion) {
         return await Usuario.aggregate([
-            {
-                $match: {
-                    ROL: descripcion
-                }
-            },
-            {
-                $project: {
-                    CONTRASENA: 0
-                }
-            }
+            {$match: {ROL: descripcion}},
+            {$project: {CONTRASENA: 0}}
         ]);
     }
 }
