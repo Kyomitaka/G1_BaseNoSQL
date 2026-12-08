@@ -137,15 +137,10 @@
 
         acciones.className = 'actions-cell';
 
-        var iconoVer = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>';
+        var iconoEditar = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>';
 
-        var iconoEditar = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L9 17l-4 1 1-4z"/></svg>';
+        var iconoEliminar = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>';
 
-        var iconoEliminar = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M9 6V3h6v3"/><line x1="10" y1="10" x2="10" y2="17"/><line x1="14" y1="10" x2="14" y2="17"/></svg>';
-
-        acciones.appendChild(crearBotonAccion('btn-view', 'Ver', iconoVer, function () {
-            verAsistencia(id);
-        }));
 
         acciones.appendChild(crearBotonAccion('btn-edit', 'Editar', iconoEditar, function () {
             editarAsistencia(id);
@@ -315,31 +310,6 @@
         });
     }
 
-    // Modal Ver Asistencia
-
-    var modalVer = document.getElementById('modalVerAsistencia');
-
-    function verAsistencia(id) {
-        var asistencia = buscarAsistencia(id);
-
-        if (!asistencia) return;
-
-        document.getElementById('modalIdentificacion').textContent = asistencia.IDENTIFICACION || '-';
-        document.getElementById('modalFecha').textContent = formatFecha(asistencia.FECHA);
-        document.getElementById('modalHoraEntrada').textContent = asistencia.HORA_ENTRADA || 'No aplica';
-        document.getElementById('modalEstado').textContent = asistencia.ESTADO || '-';
-
-        abrirModal(modalVer);
-    }
-
-    document.getElementById('btnCerrarModalVer').addEventListener('click', function () {
-        cerrarModal(modalVer);
-    });
-
-    document.getElementById('btnCerrarModalVerFooter').addEventListener('click', function () {
-        cerrarModal(modalVer);
-    });
-
     // Modal Editar Asistencia
 
     var modalEditar = document.getElementById('modalEditarAsistencia');
@@ -500,7 +470,7 @@
 
     // Cerrar modales
 
-    [modalVer, modalEditar, modalEliminar].forEach(function (modal) {
+    [modalEditar, modalEliminar].forEach(function (modal) {
         modal.addEventListener('click', function (event) {
             if (event.target === modal) {
                 cerrarModal(modal);
@@ -510,7 +480,6 @@
 
     document.addEventListener('keydown', function (event) {
         if (event.key === 'Escape') {
-            cerrarModal(modalVer);
             cerrarModal(modalEditar);
             cerrarModal(modalEliminar);
         }

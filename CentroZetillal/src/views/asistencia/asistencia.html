@@ -62,7 +62,7 @@
 
         <div class="header-actions">
             <button type="button" id="btnNuevaAsistencia" class="btn-primary">
-                Nueva Asistencia
+                + Nueva Asistencia
             </button>
         </div>
     </div>
@@ -163,6 +163,12 @@
             </div>
 
             <div class="toolbar-right">
+                <select id="perPageSelect" class="filter-select">
+                    <option value="5">5 por página</option>
+                    <option value="10" selected>10 por página</option>
+                    <option value="25">25 por página</option>
+                </select>
+
                 <input type="month" id="mesConsulta" class="filter-select" aria-label="Mes de consulta">
 
                 <button type="button" id="btnConsultar" class="btn-primary">
@@ -173,10 +179,6 @@
                     Mostrar Todo
                 </button>
 
-                <select id="perPageSelect" class="filter-select">
-                    <option value="5">5 por página</option>
-                    <option value="10" selected>10 por página</option>
-                    <option value="25">25 por página</option>
                 </select>
             </div>
         </div>
@@ -209,52 +211,6 @@
         <div class="table-footer" id="tableFooter" style="display:none;">
             <span class="pagination-info" id="paginationInfo">Cargando...</span>
             <div class="pagination-controls" id="paginationBtns"></div>
-        </div>
-    </div>
-
-    <!-- Modal Ver Asistencia -->
-    <div class="modal-backdrop" id="modalVerAsistencia" style="display:none;" aria-hidden="true">
-        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalVerTitulo">
-
-            <div class="modal-header">
-                <div>
-                    <h3 id="modalVerTitulo">Detalle de Asistencia</h3>
-                    <p>Información general de la asistencia</p>
-                </div>
-
-                <button type="button" class="modal-close" id="btnCerrarModalVer" aria-label="Cerrar modal">&times;</button>
-            </div>
-
-            <div class="modal-body">
-                <div class="modal-info-grid">
-
-                    <div class="modal-info-item">
-                        <span class="modal-field-label">Identificación</span>
-                        <span id="modalIdentificacion" class="modal-field-value">-</span>
-                    </div>
-
-                    <div class="modal-info-item">
-                        <span class="modal-field-label">Fecha</span>
-                        <span id="modalFecha" class="modal-field-value">-</span>
-                    </div>
-
-                    <div class="modal-info-item">
-                        <span class="modal-field-label">Hora de Entrada</span>
-                        <span id="modalHoraEntrada" class="modal-field-value">-</span>
-                    </div>
-
-                    <div class="modal-info-item">
-                        <span class="modal-field-label">Estado</span>
-                        <span id="modalEstado" class="modal-field-value">-</span>
-                    </div>
-
-                </div>
-            </div>
-
-            <div class="modal-footer">
-                <button type="button" class="btn-primary" id="btnCerrarModalVerFooter">Cerrar</button>
-            </div>
-
         </div>
     </div>
 

@@ -1,5 +1,4 @@
-/* Paginación y búsqueda para Gestión de Actividades.
-   Carga los registros desde GET */
+
 (function () {
     'use strict';
 
@@ -8,6 +7,7 @@
     var tbody = document.getElementById('actividadesTbody') || document.querySelector('tbody');
     var searchInput = document.getElementById('searchInput');
     var perPageSelect = document.getElementById('perPageSelect');
+    var refreshBtn = document.getElementById('refresh');
     var info = document.getElementById('paginationInfo');
     var btns = document.getElementById('paginationBtns');
     var footer = document.getElementById('tableFooter') || document.querySelector('.table-footer');
@@ -95,12 +95,6 @@
             '<td>' + materiales + '</td>' +
             '<td>' +
                 '<div class="actions-cell">' +
-                    '<button type="button" class="btn-action btn-view" title="Ver" onclick="verActividad(\'' + id + '\')">' +
-                        '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
-                            '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>' +
-                            '<circle cx="12" cy="12" r="3"/>' +
-                        '</svg>' +
-                    '</button>' +
                     '<button type="button" class="btn-action btn-edit" title="Editar" onclick="editarActividad(\'' + id + '\')">' +
                         '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
                             '<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>' +
@@ -183,11 +177,6 @@
         btns.appendChild(makeBtn('›', currentPage + 1, currentPage === pages, false));
     }
 
-    window.eliminarActividad = async function (id) {
-        if (!id) return;
-        window.location.href = '/actividades/' + encodeURIComponent(id) + '/eliminar';
-    };
-
     if (btnNueva) {
         btnNueva.addEventListener('click', function () {
             window.location.href = '/actividades/nueva';
@@ -228,98 +217,9 @@
 
     if (searchInput) searchInput.addEventListener('input', applyFilters);
     if (perPageSelect) perPageSelect.addEventListener('change', function () { currentPage = 1; render(); });
+    if (refreshBtn) refreshBtn.addEventListener('click', cargarActividades);
 
     cargarActividades();
-
-    // Modal de detalle
-    var modalVer = document.getElementById('modalVerActividad');
-    var btnCerrarModalAct = document.getElementById('btnCerrarModalAct');
-    var btnCerrarModalActFooter = document.getElementById('btnCerrarModalActFooter');
-
-    function setModalTexto(id, valor) {
-        var el = document.getElementById(id);
-        if (el) el.textContent = valor || '-';
-    }
-
-    function abrirModalConDatos(act) {
-        if (!modalVer || !act) return;
-
-        var nombre = act.NOMBRE || 'Sin nombre';
-        var descripcion = act.DESCRIPCION || 'Sin descripción';
-        var fecha = formatFecha(act.FECHA) || '-';
-        var hora = act.HORA || '-';
-        var tema = act.TEMA || '-';
-        var lugar = act.LUGAR || '-';
-        var objetivos = act.OBJETIVOS || '-';
-        var materiales = act.MATERIALES || '-';
-
-        setModalTexto('modalActNombre', nombre);
-        setModalTexto('modalChipFecha', fecha);
-        setModalTexto('modalChipHora', hora);
-        setModalTexto('modalChipTema', tema);
-
-        setModalTexto('modalActDescripcion', descripcion);
-        setModalTexto('modalActLugar', lugar);
-        setModalTexto('modalActTema', tema);
-        setModalTexto('modalActFecha', fecha);
-        setModalTexto('modalActHora', hora);
-        setModalTexto('modalActObjetivos', objetivos);
-        setModalTexto('modalActMateriales', materiales);
-
-        modalVer.style.display = 'flex';
-        modalVer.setAttribute('aria-hidden', 'false');
-    }
-
-    function cerrarModalActividad() {
-        if (!modalVer) return;
-        modalVer.style.display = 'none';
-        modalVer.setAttribute('aria-hidden', 'true');
-    }
-
-    window.verActividad = async function (id) {
-        if (!id) return;
-
-        var encontrada = actividadesCache.find(function (item) {
-            return String(item._id) === String(id);
-        });
-
-        if (encontrada) {
-            abrirModalConDatos(encontrada);
-            return;
-        }
-
-        try {
-            var res = await fetch(API_URL + '/' + encodeURIComponent(id));
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            var act = await res.json();
-            abrirModalConDatos(act);
-        } catch (err) {
-            console.error('Error al consultar actividad:', err);
-            mostrarAlerta('error', 'No se pudo cargar el detalle de la actividad.');
-        }
-    };
-
-    if (btnCerrarModalAct) {
-        btnCerrarModalAct.addEventListener('click', cerrarModalActividad);
-    }
-
-    if (btnCerrarModalActFooter) {
-        btnCerrarModalActFooter.addEventListener('click', cerrarModalActividad);
-    }
-
-    if (modalVer) {
-        modalVer.addEventListener('click', function (event) {
-            if (event.target === modalVer) {
-                cerrarModalActividad();
-            }
-        });
-    }
-
-    document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && modalVer && modalVer.style.display === 'flex') {
-            cerrarModalActividad();
-        }
-    });
 
     // Modal de edición
     var modalEditar = document.getElementById('modalEditarActividad');
@@ -423,7 +323,7 @@
 
             try {
                 var res = await fetch(API_URL + '/' + encodeURIComponent(id), {
-                    method: 'PUT', // cámbialo a 'PUT' si tu ruta en Express es .put()
+                    method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
                 });
@@ -441,11 +341,7 @@
 
                 cerrarModalEdicion();
                 mostrarAlerta('success', 'Actividad actualizada correctamente.');
-                if (typeof cargarActividades === 'function') {
-                    await cargarActividades();
-                } else {
-                    window.location.reload();
-                }
+                await cargarActividades();
             } catch (err) {
                 console.error('Error al actualizar actividad:', err);
                 mostrarAlerta('error', 'No se pudieron guardar los cambios. (' + err.message + ')');
@@ -546,11 +442,7 @@
 
                 cerrarModalEliminar();
                 mostrarAlerta('success', 'Actividad eliminada correctamente.');
-                if (typeof cargarActividades === 'function') {
-                    await cargarActividades();
-                } else {
-                    window.location.reload();
-                }
+                await cargarActividades();
             } catch (err) {
                 console.error('Error al eliminar actividad:', err);
                 mostrarAlerta('error', 'No se pudo eliminar la actividad. (' + err.message + ')');
@@ -581,5 +473,4 @@
             cerrarModalEliminar();
         }
     });
-
 })();

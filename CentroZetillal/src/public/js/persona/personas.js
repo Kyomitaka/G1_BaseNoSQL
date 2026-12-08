@@ -6,6 +6,7 @@
     var tbody = document.getElementById('personasTbody') || document.querySelector('tbody');
     var searchInput = document.getElementById('searchInput');
     var perPageSelect = document.getElementById('perPageSelect');
+    var refreshBtn = document.getElementById('refresh');
     var info = document.getElementById('paginationInfo');
     var btns = document.getElementById('paginationBtns');
     var footer = document.getElementById('tableFooter') || document.querySelector('.table-footer');
@@ -16,7 +17,6 @@
     var currentPage = 1;
     var filtered = [];
 
-    var svgVer = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
     var svgEditar = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>';
     var svgEliminar = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>';
 
@@ -123,9 +123,6 @@
             '<td>' + escapar(nacimiento) + '</td>' +
             '<td>' +
                 '<div class="actions-cell">' +
-                    '<button type="button" class="btn-action btn-view" title="Ver" aria-label="Ver persona" onclick="verPersona(\'' + escapar(id) + '\')">' +
-                        svgVer +
-                    '</button>' +
                     '<button type="button" class="btn-action btn-edit" title="Editar" aria-label="Editar persona" onclick="editarPersona(\'' + escapar(id) + '\')">' +
                         svgEditar +
                     '</button>' +
@@ -233,73 +230,7 @@
 
     if (searchInput) searchInput.addEventListener('input', applyFilters);
     if (perPageSelect) perPageSelect.addEventListener('change', function () { currentPage = 1; render(); });
-
-    // Modal Ver Persona
-    var modalVer = document.getElementById('modalVerPersona');
-    var btnCerrarModalPer = document.getElementById('btnCerrarModalPer');
-    var btnCerrarModalPerFooter = document.getElementById('btnCerrarModalPerFooter');
-
-    function setModalTexto(id, valor) {
-        var el = document.getElementById(id);
-        if (el) el.textContent = valor || '-';
-    }
-
-    function abrirModalVer(per) {
-        if (!modalVer || !per) return;
-        var apellidos = [per.PRIMER_APELLIDO, per.SEGUNDO_APELLIDO].filter(Boolean).join(' ') || '-';
-
-        setModalTexto('modalPerNombre', nombreCompleto(per));
-        setModalTexto('modalChipIdentificacion', per.IDENTIFICACION || '-');
-        setModalTexto('modalChipTipo', per.TIPO_IDENTIFICACION || '-');
-        setModalTexto('modalChipSangre', per.TIPO_SANGRE || '-');
-
-        setModalTexto('modalPerIdentificacion', per.IDENTIFICACION);
-        setModalTexto('modalPerTipo', per.TIPO_IDENTIFICACION);
-        setModalTexto('modalPerPrimerNombre', per.NOMBRE);
-        setModalTexto('modalPerApellidos', apellidos);
-        setModalTexto('modalPerNacimiento', formatFecha(per.FECHA_NACIMIENTO));
-        setModalTexto('modalPerCorreo', per.CORREO);
-        setModalTexto('modalPerSexo', per.SEXO);
-        setModalTexto('modalPerSangre', per.TIPO_SANGRE);
-        setModalTexto('modalPerNacionalidad', per.NACIONALIDAD);
-
-        modalVer.style.display = 'flex';
-        modalVer.setAttribute('aria-hidden', 'false');
-    }
-
-    function cerrarModalVer() {
-        if (!modalVer) return;
-        modalVer.style.display = 'none';
-        modalVer.setAttribute('aria-hidden', 'true');
-    }
-
-    window.verPersona = async function (id) {
-        if (!id) return;
-        var encontrada = personasCache.find(function (item) {
-            return String(item._id) === String(id);
-        });
-        if (encontrada) {
-            abrirModalVer(encontrada);
-            return;
-        }
-        try {
-            var res = await fetch(API_URL + '/' + encodeURIComponent(id));
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            var per = await res.json();
-            abrirModalVer(per);
-        } catch (err) {
-            console.error('Error al consultar persona:', err);
-            mostrarAlerta('error', 'No se pudo cargar el detalle de la persona.');
-        }
-    };
-
-    if (btnCerrarModalPer) btnCerrarModalPer.addEventListener('click', cerrarModalVer);
-    if (btnCerrarModalPerFooter) btnCerrarModalPerFooter.addEventListener('click', cerrarModalVer);
-    if (modalVer) {
-        modalVer.addEventListener('click', function (event) {
-            if (event.target === modalVer) cerrarModalVer();
-        });
-    }
+    if (refreshBtn) refreshBtn.addEventListener('click', cargarPersonas);
 
     // Modal Crear / Editar Persona
     var modalForm = document.getElementById('modalFormPersona');
@@ -501,7 +432,6 @@
 
     document.addEventListener('keydown', function (event) {
         if (event.key === 'Escape') {
-            cerrarModalVer();
             cerrarModalForm();
             cerrarModalEliminar();
         }

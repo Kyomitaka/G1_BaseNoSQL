@@ -176,7 +176,7 @@ main {
 /* ─── STATS CARDS ─── */
 .stats-row {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 16px;
     margin-bottom: 24px;
 }
@@ -425,7 +425,13 @@ tbody td {
 .actions-cell {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 6px;
+}
+
+.actions-cell .btn-primary {
+    padding: 6px 10px;
+    font-size: 0.75rem;
 }
 
 .btn-action {
@@ -581,7 +587,7 @@ tbody td {
     .table-footer { flex-direction: column; align-items: center; }
 }
 
-/* Nueva Asistencia */
+/* Nueva Entidad Estatal */
 #formNuevaEntidadEstatal .detail-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -658,7 +664,7 @@ tbody td {
     }
 }
 
-/* Modal Ver Asistencia */
+/* Modal Ver Entidad Estatal */
 .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -813,7 +819,7 @@ tbody td {
     }
 }
 
-/* Modal Editar Asistencia */
+/* Modal Editar Entidad Estatal */
 .modal-edit-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -966,7 +972,8 @@ tbody td {
         padding: 20px 16px;
     }
 }
-/* Formulario de asistencia */
+
+/* Formulario de entidad estatal */
 .detail-body {
     padding: 20px;
 }
@@ -977,59 +984,45 @@ tbody td {
     }
 }
 
-@media (min-width: 1101px) { .stats-row { grid-template-columns: repeat(1, 1fr); } }
-.actions-cell { display:flex; flex-wrap:wrap; gap:6px; }
-.actions-cell .btn-primary { padding:6px 10px; font-size:.75rem; }
+/* ═══════════════════════════════════════════════
+   AJUSTES PROPIOS DE MATRÍCULA
+   ═══════════════════════════════════════════════ */
 
-/* ─── FOOTER INSTITUCIONAL ─── */
-.site-footer {
-    flex-shrink: 0;
-    margin-top: auto;
-    padding: 28px 24px 24px;
-    margin-left: -24px;
-    margin-right: -24px;
-    margin-bottom: -24px;
-    text-align: center;
-}
-
-.site-footer-inner {
-    max-width: 1180px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-}
-
-.site-footer-brand {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--text-main);
-    line-height: 1.3;
-}
-
-.site-footer-location {
-    font-family: 'Nunito', sans-serif;
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--blue-dark);
-    line-height: 1.4;
-}
-
-.site-footer-copy {
-    font-family: 'Nunito', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 400;
-    color: var(--text-light);
-    line-height: 1.4;
+/* 3 tarjetas de estadísticas en lugar de 4 */
+.stats-row {
+    grid-template-columns: repeat(3, 1fr);
 }
 
 @media (max-width: 768px) {
-    .site-footer {
-        margin-left: -16px;
-        margin-right: -16px;
-        margin-bottom: -16px;
-        padding: 20px 16px;
+    .stats-row {
+        grid-template-columns: 1fr;
     }
+}
+
+/* Campo que ocupa todo el ancho del formulario del modal */
+.modal-info-item.full {
+    grid-column: 1 / -1;
+}
+
+/* Texto de ayuda bajo los campos */
+.modal-field-hint {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+select.modal-field-input {
+    cursor: pointer;
+}
+
+/* Mensaje de error dentro del formulario */
+.form-error {
+    color: #b91c1c;
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-align: center;
+    margin: 0;
+}
+
+.form-error:empty {
+    display: none;
 }

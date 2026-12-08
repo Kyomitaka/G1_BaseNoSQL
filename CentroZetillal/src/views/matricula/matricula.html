@@ -1,221 +1,228 @@
-
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Gestión de Matrícula — Centro Infantil Zetillal</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
-        rel="stylesheet">
-
-    <link rel="stylesheet" href="/css/matricula.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Matrícula — Centro Infantil Zetillal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/matricula.css">
 </head>
-
 <body>
+  <header class="site-header">
+    <nav class="navbar" aria-label="Navegación principal">
+      <a href="/inicio" class="brand-box">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Centro Infantil Zetillal</span>
+        </span>
+      </a>
 
-    <header class="site-header">
-        <nav class="navbar" aria-label="Navegación principal">
+      <div class="top-nav-links">
+        <a href="/inicio" class="top-nav-link">Inicio</a>
+        <a href="/usuario" class="top-nav-link">Usuarios</a>
+        <a href="/persona" class="top-nav-link">Persona</a>
+        <a href="/expediente-personal" class="top-nav-link">Expediente personal</a>
+        <a href="/expediente-nino" class="top-nav-link">Expediente del Niño</a>
+        <a href="/matricula" class="top-nav-link active">Matrícula</a>
+        <a href="/grupos" class="top-nav-link">Grupos</a>
+        <a href="/asistencia" class="top-nav-link">Asistencia</a>
+        <a href="/actividades" class="top-nav-link">Actividades</a>
+        <a href="/entidadEstatal" class="top-nav-link">Entidades Estatales</a>
+        <a href="/presupuestos" class="top-nav-link">Presupuestos</a>
+        <a href="/gastos" class="top-nav-link">Gastos</a>
+        <a href="/comunicaciones" class="top-nav-link">Comunicaciones</a>
+      </div>
+    </nav>
+  </header>
 
-            <a href="/inicio" class="brand-box">
-                <span class="brand-badge" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-                        <polyline points="9 22 9 12 15 12 15 22" />
-                    </svg>
-                </span>
+  <!-- Mensajes -->
+  <div class="alert-success" id="alertSuccess" style="display:none"><span id="msgSuccess"></span></div>
+  <div class="alert-error" id="alertError" style="display:none"><span id="msgError"></span></div>
 
-                <span class="brand-text">
-                    <span class="brand-name">Centro Infantil Zetillal</span>
-                </span>
-            </a>
+  <!-- Encabezado -->
+  <div class="page-header">
+    <div class="page-header-left">
+      <h2>Gestión de Matrícula</h2>
+      <p>Registro de matrículas y asignación a grupos disponibles.</p>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn-primary" id="btnNuevo">+ Nuevo registro</button>
+    </div>
+  </div>
 
-            <div class="top-nav-links">
-                <a href="/inicio" class="top-nav-link">Inicio</a>
-                <a href="/usuario" class="top-nav-link">Usuarios</a>
-                <a href="/persona" class="top-nav-link">Persona</a>
-                <a href="/expediente-personal" class="top-nav-link">Expediente personal</a>
-                <a href="/expediente-nino" class="top-nav-link">Expediente del Niño</a>
-                <a href="/matricula" class="top-nav-link active">Matrícula</a>
-                <a href="/grupos" class="top-nav-link">Grupos</a>
-                <a href="/asistencia" class="top-nav-link">Asistencia</a>
-                <a href="/actividades" class="top-nav-link">Actividades</a>
-                <a href="/entidadEstatal" class="top-nav-link">Entidades Estatales</a>
-                <a href="/presupuestos" class="top-nav-link">Presupuestos</a>
-                <a href="/gastos" class="top-nav-link">Gastos</a>
-                <a href="/comunicaciones" class="top-nav-link">Comunicaciones</a>
-            </div>
-
-        </nav>
-    </header>
-
-    <main class="page-container">
-
-        <section class="page-header">
-            <div>
-                <h2>Gestión de Matrícula</h2>
-                <p>Registro de matrículas y asignación a grupos disponibles.</p>
-            </div>
-
-            <button class="btn-primary" id="btnNuevo" type="button">
-                + Nuevo registro
-            </button>
-        </section>
-
-        <section class="stats-row">
-
-            <div class="stat-card">
-                <p>TOTAL DE MATRÍCULAS</p>
-                <strong id="statTotal">0</strong>
-            </div>
-
-            <div class="stat-card">
-                <p>CUPOS ASIGNADOS</p>
-                <strong id="statCupos">0</strong>
-            </div>
-
-            <div class="stat-card">
-                <p>GRUPOS DISPONIBLES</p>
-                <strong id="statGrupos">0</strong>
-            </div>
-
-        </section>
-
-        <section class="table-card">
-
-            <div class="table-toolbar">
-
-                <input
-                    class="search-input"
-                    id="buscar"
-                    placeholder="Buscar matrículas..."
-                    type="search">
-
-                <button class="btn-secondary" id="btnRecargar" type="button">
-                    Actualizar
-                </button>
-
-            </div>
-
-            <div class="table-responsive">
-
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Grupo</th>
-                            <th>Niño / Identificación</th>
-                            <th>Fecha matrícula</th>
-                            <th>Cupos asignados</th>
-                            <th>Acciones</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="tablaBody">
-                        <tr>
-                            <td colspan="5">
-                                <div class="empty-state">
-                                    <p>Cargando matrículas...</p>
-                                </div>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-
-            </div>
-        </section>
-
-        <p id="mensaje" role="status"></p>
-
-    </main>
-
-
-    <div class="modal-backdrop" id="modal" aria-hidden="true">
-
-        <div class="modal-card" role="dialog" aria-modal="true">
-
-            <div class="modal-header">
-                <h3 id="modalTitulo">Nueva matrícula</h3>
-
-                <button type="button" id="cerrarModal" aria-label="Cerrar">
-                    &times;
-                </button>
-            </div>
-
-            <form id="formRegistro">
-
-                <div class="modal-body">
-
-                    <input type="hidden" id="registroId">
-
-
-                    <div class="form-group">
-                        <label for="nino">Niño</label>
-
-                        <select id="nino" required>
-                            <option value="">Cargando niños...</option>
-                        </select>
-
-                        <small>Selecciona un niño registrado en Expediente del Niño.</small>
-                    </div>
-
-
-                    <div class="form-group">
-                        <label for="grupo">Grupo</label>
-
-                        <select id="grupo" required>
-                            <option value="">Cargando grupos...</option>
-                        </select>
-
-                        <small>Solo se podrán seleccionar grupos con cupos disponibles.</small>
-                    </div>
-
-
-                    <div class="form-group">
-                        <label for="fechaMatricula">Fecha de matrícula</label>
-
-                        <input
-                            id="fechaMatricula"
-                            type="date"
-                            required>
-                    </div>
-
-                    <p id="errorFormulario" role="alert"></p>
-
-                </div>
-
-                <div class="modal-footer">
-
-                    <button type="button" class="btn-secondary" id="cancelar">
-                        Cancelar
-                    </button>
-
-                    <button type="submit" class="btn-primary">
-                        Guardar
-                    </button>
-
-                </div>
-
-            </form>
-
-        </div>
-
+  <!-- Estadísticas -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#e0f2fe" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="1.8">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+        </svg>
+      </div>
+      <div class="stat-info">
+        <p>Total de matrículas</p>
+        <strong id="statTotal">0</strong>
+      </div>
     </div>
 
-    <footer class="site-footer">
-        <div class="site-footer-inner">
-            <p class="site-footer-brand">Centro Infantil Zetillal</p>
-            <p class="site-footer-location">Ipís, Goicoechea · San José</p>
-            <p class="site-footer-copy">&copy; 2026 Todos los derechos reservados.</p>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#dcfce7" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2">
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      </div>
+      <div class="stat-info">
+        <p>Cupos asignados</p>
+        <strong id="statCupos">0</strong>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#ede9fe" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+      </div>
+      <div class="stat-info">
+        <p>Grupos disponibles</p>
+        <strong id="statGrupos">0</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabla -->
+  <div class="table-card">
+    <div class="table-toolbar">
+      <div class="search-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input id="buscar" class="search-input" placeholder="Buscar registro...">
+      </div>
+
+      <div class="toolbar-right">
+        <select id="perPageSelect" class="filter-select">
+          <option value="5">5 por página</option>
+          <option value="10" selected>10 por página</option>
+          <option value="25">25 por página</option>
+        </select>
+        <button type="button" id="btnRecargar" class="btn-primary">Actualizar</button>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Grupo</th>
+            <th>Niño / Identificación</th>
+            <th>Fecha matrícula</th>
+            <th>Cupos asignados</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tablaBody">
+          <tr>
+            <td colspan="5">
+              <div class="empty-state"><p>Cargando matrículas...</p></div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-footer">
+      <span id="paginationInfo" class="pagination-info"></span>
+      <div id="paginationBtns" class="pagination-controls"></div>
+    </div>
+  </div>
+
+  <!-- Modal Nueva / Editar -->
+  <div class="modal-backdrop" id="modal" style="display:none" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="Matrícula">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalTitulo">Nueva matrícula</h3>
+          <p>Completa los datos de la matrícula</p>
         </div>
-    </footer>
+        <button type="button" class="modal-close" data-close="modal" aria-label="Cerrar modal">&times;</button>
+      </div>
+      <form id="formRegistro" class="modal-body">
+        <input type="hidden" id="registroId">
 
-    <script src="/js/matricula/matricula.js"></script>
+        <div class="modal-edit-grid">
+          <div class="modal-info-item full">
+            <label for="nino" class="modal-field-label">Niño</label>
+            <select id="nino" class="modal-field-input" required>
+              <option value="">Cargando niños...</option>
+            </select>
+            <span class="modal-field-hint">Selecciona un niño registrado en Expediente del Niño.</span>
+          </div>
 
+          <div class="modal-info-item">
+            <label for="grupo" class="modal-field-label">Grupo</label>
+            <select id="grupo" class="modal-field-input" required>
+              <option value="">Cargando grupos...</option>
+            </select>
+            <span class="modal-field-hint">Solo se podrán seleccionar grupos con cupos disponibles.</span>
+          </div>
+
+          <div class="modal-info-item">
+            <label for="fechaMatricula" class="modal-field-label">Fecha de matrícula</label>
+            <input id="fechaMatricula" type="date" class="modal-field-input" required>
+          </div>
+        </div>
+
+        <p id="errorFormulario" class="form-error" role="alert"></p>
+
+        <div class="modal-edit-actions">
+          <button type="submit" class="btn-primary">Guardar cambios</button>
+          <button type="button" class="btn-primary" data-close="modal">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Eliminar -->
+  <div class="modal-backdrop" id="modalDelete" style="display:none" aria-hidden="true">
+    <div class="modal-card modal-card-sm" role="dialog" aria-modal="true" aria-label="Eliminar registro">
+      <div class="modal-header">
+        <div>
+          <h3>Eliminar registro</h3>
+          <p>Confirma si deseas eliminar este registro</p>
+        </div>
+        <button type="button" class="modal-close" data-close="modalDelete" aria-label="Cerrar modal">&times;</button>
+      </div>
+      <form id="formDelete" class="modal-body modal-delete-body">
+        <p class="modal-delete-warning">Esta acción no se puede deshacer.</p>
+        <p id="deleteName" class="modal-delete-text"></p>
+        <div class="modal-edit-actions">
+          <button type="submit" class="btn-primary btn-danger-confirm">Eliminar</button>
+          <button type="button" class="btn-primary" data-close="modalDelete">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p class="site-footer-brand">Centro Infantil Zetillal</p>
+      <p class="site-footer-location">Ipís, Goicoechea · San José</p>
+      <p class="site-footer-copy">&copy; 2026 Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="/js/matricula/matricula.js"></script>
 </body>
 </html>

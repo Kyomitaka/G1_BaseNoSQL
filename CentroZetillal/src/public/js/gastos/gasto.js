@@ -1,6 +1,4 @@
-/* Paginación y búsqueda para Gestión de Gastos.
-   Carga los registros desde GET /api/gastos y opera sobre filas
-   <tr data-row="true"> en el navegador. */
+
 (function () {
     'use strict';
 
@@ -9,6 +7,7 @@
     var tbody = document.getElementById('gastosTbody') || document.querySelector('tbody');
     var searchInput = document.getElementById('searchInput');
     var perPageSelect = document.getElementById('perPageSelect');
+    var refreshBtn = document.getElementById('refresh');
     var info = document.getElementById('paginationInfo');
     var btns = document.getElementById('paginationBtns');
     var footer = document.getElementById('tableFooter') || document.querySelector('.table-footer');
@@ -216,6 +215,7 @@
 
     if (searchInput) searchInput.addEventListener('input', applyFilters);
     if (perPageSelect) perPageSelect.addEventListener('change', function () { currentPage = 1; render(); });
+    if (refreshBtn) refreshBtn.addEventListener('click', cargarGastos);
 
     cargarGastos();
 

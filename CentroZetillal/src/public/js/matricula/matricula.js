@@ -1,4 +1,3 @@
-
 (function () {
     'use strict';
 
@@ -11,6 +10,11 @@
     let registros = [];
     let grupos = [];
     let ninos = [];
+    let pagina = 1;
+    let idPorEliminar = null;
+
+    const svgEditar = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>';
+    const svgEliminar = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>';
 
     const esc = valor => String(valor ?? '').replace(/[&<>"']/g, caracter => ({
         '&': '&amp;',
@@ -20,9 +24,34 @@
         "'": '&#39;'
     }[caracter]));
 
-    function msg(texto, error = false) {
-        $('mensaje').textContent = texto;
-        $('mensaje').style.color = error ? '#b91c1c' : '#166534';
+    /* ─── Alertas y modales (mismo comportamiento que usuarios) ─── */
+
+    function mostrarAlerta(tipo, texto) {
+        $('alertSuccess').style.display = 'none';
+        $('alertError').style.display = 'none';
+
+        const sufijo = tipo === 'success' ? 'Success' : 'Error';
+
+        $('msg' + sufijo).textContent = texto;
+        $('alert' + sufijo).style.display = 'flex';
+    }
+
+    function modal(id, abrir) {
+        const el = $(id);
+
+        el.style.display = abrir ? 'flex' : 'none';
+        el.setAttribute('aria-hidden', String(!abrir));
+    }
+
+    function boton(texto, clase, fn) {
+        const b = document.createElement('button');
+
+        b.type = 'button';
+        b.className = clase;
+        b.textContent = texto;
+        b.addEventListener('click', fn);
+
+        return b;
     }
 
     function obtenerArray(resultado) {
@@ -30,6 +59,8 @@
         if (resultado && Array.isArray(resultado.data)) return resultado.data;
         return [];
     }
+
+    /* ─── Carga de datos ─── */
 
     async function cargarGrupos(idGrupoActual = null) {
         const respuesta = await fetch(API_GRUPOS);
@@ -128,8 +159,10 @@
         return nombre || 'No registrada';
     }
 
+    /* ─── Render de tabla con paginación ─── */
+
     function pintar() {
-        const busqueda = $('buscar').value.toLowerCase();
+        const busqueda = $('buscar').value.trim().toLowerCase();
 
         const filtrados = registros.filter(matricula => {
             const nombre = nombreNino(matricula).toLowerCase();
@@ -144,8 +177,16 @@
             );
         });
 
-        $('tablaBody').innerHTML = filtrados.length
-            ? filtrados.map(matricula => `
+        const size = Number($('perPageSelect').value);
+        const paginas = Math.max(1, Math.ceil(filtrados.length / size));
+
+        pagina = Math.min(pagina, paginas);
+
+        const inicio = (pagina - 1) * size;
+        const visibles = filtrados.slice(inicio, inicio + size);
+
+        $('tablaBody').innerHTML = visibles.length
+            ? visibles.map(matricula => `
                 <tr>
                     <td>${esc(nombreGrupo(matricula.ID_GRUPO))}</td>
 
@@ -164,15 +205,15 @@
 
                     <td>${esc(matricula.CUPO_ASIGNADO ?? 1)}</td>
 
-                    <td>
-                        <button class="small" type="button"
-                            data-edit="${esc(matricula._id)}">
-                            Editar
+                    <td class="actions-cell">
+                        <button class="btn-action btn-edit" type="button" title="Editar"
+                            aria-label="Editar" data-edit="${esc(matricula._id)}">
+                            ${svgEditar}
                         </button>
 
-                        <button class="small btn-cancelar" type="button"
-                            data-delete="${esc(matricula._id)}">
-                            Eliminar
+                        <button class="btn-action btn-cancelar" type="button" title="Eliminar"
+                            aria-label="Eliminar" data-delete="${esc(matricula._id)}">
+                            ${svgEliminar}
                         </button>
                     </td>
                 </tr>
@@ -181,11 +222,28 @@
                 <tr>
                     <td colspan="5">
                         <div class="empty-state">
-                            <p>No hay matrículas registradas.</p>
+                            <p>No se encontraron registros.</p>
                         </div>
                     </td>
                 </tr>
             `;
+
+        $('paginationInfo').textContent = filtrados.length
+            ? `Mostrando ${inicio + 1}–${Math.min(inicio + size, filtrados.length)} de ${filtrados.length}`
+            : '0 registros';
+
+        const btns = $('paginationBtns');
+        btns.innerHTML = '';
+
+        const prev = boton('‹', 'page-btn', () => { pagina--; pintar(); });
+        prev.disabled = pagina === 1;
+        btns.appendChild(prev);
+
+        btns.appendChild(boton(String(pagina), 'page-btn active', () => {}));
+
+        const next = boton('›', 'page-btn', () => { pagina++; pintar(); });
+        next.disabled = pagina === paginas;
+        btns.appendChild(next);
 
         $('statTotal').textContent = registros.length;
 
@@ -213,9 +271,11 @@
             pintar();
 
         } catch (error) {
-            msg('No se pudieron cargar las matrículas: ' + error.message, true);
+            mostrarAlerta('error', 'No se pudieron cargar las matrículas: ' + error.message);
         }
     }
+
+    /* ─── Modal nueva / editar ─── */
 
     async function abrir(matricula = null) {
         $('formRegistro').reset();
@@ -252,42 +312,56 @@
             ].join('-');
         }
 
-        $('modal').classList.add('open');
-        $('modal').setAttribute('aria-hidden', 'false');
-    }
-
-    function cerrar() {
-        $('modal').classList.remove('open');
-        $('modal').setAttribute('aria-hidden', 'true');
+        modal('modal', true);
     }
 
     $('btnNuevo').addEventListener('click', async () => {
         try {
             await abrir();
         } catch (error) {
-            msg(error.message, true);
+            mostrarAlerta('error', error.message);
         }
     });
 
     $('btnRecargar').addEventListener('click', cargar);
 
-    $('buscar').addEventListener('input', pintar);
-
-    $('cerrarModal').addEventListener('click', cerrar);
-
-    $('cancelar').addEventListener('click', cerrar);
-
-    $('modal').addEventListener('click', evento => {
-        if (evento.target === $('modal')) cerrar();
+    $('buscar').addEventListener('input', () => {
+        pagina = 1;
+        pintar();
     });
 
+    $('perPageSelect').addEventListener('change', () => {
+        pagina = 1;
+        pintar();
+    });
+
+    /* Cierre de modales: botones, clic fuera y Escape */
+
+    document.querySelectorAll('[data-close]').forEach(b => {
+        b.addEventListener('click', () => modal(b.dataset.close, false));
+    });
+
+    document.querySelectorAll('.modal-backdrop').forEach(m => {
+        m.addEventListener('click', evento => {
+            if (evento.target === m) modal(m.id, false);
+        });
+    });
+
+    document.addEventListener('keydown', evento => {
+        if (evento.key === 'Escape') {
+            document.querySelectorAll('.modal-backdrop').forEach(m => modal(m.id, false));
+        }
+    });
+
+    /* Acciones de la tabla */
+
     $('tablaBody').addEventListener('click', async evento => {
-        const boton = evento.target.closest('button');
+        const btn = evento.target.closest('button');
 
-        if (!boton) return;
+        if (!btn) return;
 
-        const idEditar = boton.dataset.edit;
-        const idEliminar = boton.dataset.delete;
+        const idEditar = btn.dataset.edit;
+        const idEliminar = btn.dataset.delete;
 
         if (idEditar) {
             const matricula = registros.find(
@@ -298,32 +372,55 @@
                 try {
                     await abrir(matricula);
                 } catch (error) {
-                    msg(error.message, true);
+                    mostrarAlerta('error', error.message);
                 }
             }
         }
 
-        if (idEliminar && confirm('¿Deseas eliminar esta matrícula?')) {
-            try {
-                const respuesta = await fetch(`${API}/${idEliminar}`, {
-                    method: 'DELETE'
-                });
+        if (idEliminar) {
+            const matricula = registros.find(
+                x => String(x._id) === idEliminar
+            );
 
-                const datos = await respuesta.json();
+            $('deleteName').textContent = matricula
+                ? `${nombreNino(matricula)} — ${nombreGrupo(matricula.ID_GRUPO)}`
+                : '';
 
-                if (!respuesta.ok) {
-                    throw new Error(datos.error || datos.message || 'No se pudo eliminar.');
-                }
-
-                msg('Matrícula eliminada correctamente.');
-
-                await cargar();
-
-            } catch (error) {
-                msg(error.message, true);
-            }
+            idPorEliminar = idEliminar;
+            modal('modalDelete', true);
         }
     });
+
+    /* Eliminar */
+
+    $('formDelete').addEventListener('submit', async evento => {
+        evento.preventDefault();
+
+        const idEliminar = idPorEliminar;
+
+        modal('modalDelete', false);
+
+        try {
+            const respuesta = await fetch(`${API}/${idEliminar}`, {
+                method: 'DELETE'
+            });
+
+            const datos = await respuesta.json();
+
+            if (!respuesta.ok) {
+                throw new Error(datos.error || datos.message || 'No se pudo eliminar.');
+            }
+
+            mostrarAlerta('success', 'Matrícula eliminada correctamente.');
+
+            await cargar();
+
+        } catch (error) {
+            mostrarAlerta('error', error.message);
+        }
+    });
+
+    /* Guardar (crear / editar) */
 
     $('formRegistro').addEventListener('submit', async evento => {
         evento.preventDefault();
@@ -363,9 +460,9 @@
                 );
             }
 
-            cerrar();
+            modal('modal', false);
 
-            msg(id
+            mostrarAlerta('success', id
                 ? 'Matrícula actualizada correctamente.'
                 : 'Matrícula registrada correctamente.'
             );

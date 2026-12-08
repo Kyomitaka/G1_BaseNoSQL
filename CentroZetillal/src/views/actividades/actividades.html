@@ -64,7 +64,7 @@
 
         <div class="header-actions">
             <button type="button" id="btnNuevaActividad" class="btn-primary" href="/actividades/nueva_actividad">
-                Nueva Actividad
+                + Nueva Actividad
             </button>
         </div>
     </div>
@@ -129,6 +129,7 @@
                     <option value="10" selected>10 por página</option>
                     <option value="25">25 por página</option>
                 </select>
+                <button id="refresh" class="btn-primary">Actualizar</button>
             </div>
         </div>
 
@@ -167,70 +168,7 @@
             <div class="pagination-controls" id="paginationBtns"></div>
         </div>
     </div>
-
-    <!-- Modal Ver Actividad -->
-    <div class="modal-backdrop" id="modalVerActividad" style="display: none;" aria-hidden="true">
-        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalActNombre">
-            <div class="modal-header">
-                <div>
-                    <h3 id="modalActNombre">Detalle de Actividad</h3>
-                    <p id="modalActSubtitulo">Información general de la actividad</p>
-                </div>
-                <button type="button" class="modal-close" id="btnCerrarModalAct"
-                    aria-label="Cerrar modal">&times;</button>
-            </div>
-
-            <div class="modal-body">
-                <div class="modal-badges">
-                    <span id="modalChipFecha" class="badge badge-active">-</span>
-                    <span id="modalChipHora" class="badge badge-active">-</span>
-                    <span id="modalChipTema" class="badge badge-active">-</span>
-                </div>
-
-                <div class="modal-desc-box">
-                    <span class="modal-field-label">Descripción</span>
-                    <p id="modalActDescripcion" class="modal-desc-text">-</p>
-                </div>
-
-                <div class="modal-info-grid">
-                    <div class="modal-info-item">
-                        <span class="modal-field-label">Lugar</span>
-                        <span id="modalActLugar" class="modal-field-value">-</span>
-                    </div>
-
-                    <div class="modal-info-item">
-                        <span class="modal-field-label">Tema</span>
-                        <span id="modalActTema" class="modal-field-value">-</span>
-                    </div>
-
-                    <div class="modal-info-item">
-                        <span class="modal-field-label">Fecha</span>
-                        <span id="modalActFecha" class="modal-field-value">-</span>
-                    </div>
-
-                    <div class="modal-info-item">
-                        <span class="modal-field-label">Hora</span>
-                        <span id="modalActHora" class="modal-field-value">-</span>
-                    </div>
-
-                    <div class="modal-info-item">
-                        <span class="modal-field-label">Objetivos</span>
-                        <span id="modalActObjetivos" class="modal-field-value">-</span>
-                    </div>
-
-                    <div class="modal-info-item">
-                        <span class="modal-field-label">Materiales</span>
-                        <span id="modalActMateriales" class="modal-field-value">-</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="modal-footer">
-                <button type="button" class="btn-primary" id="btnCerrarModalActFooter">Cerrar</button>
-            </div>
-        </div>
-    </div>
-
+    
     <!-- Modal Editar Actividad -->
     <div class="modal-backdrop" id="modalEditarActividad" style="display: none;" aria-hidden="true">
         <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalEditTitulo">

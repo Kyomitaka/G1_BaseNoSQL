@@ -46,202 +46,133 @@
         </nav>
     </header>
 
-    <!-- Mensajes -->
-    <div class="alert-success" id="alertSuccess" style="display:none;">
-        <span id="msgSuccess"></span>
-    </div>
-
-    <div class="alert-error" id="alertError" style="display:none;">
-        <span id="msgError"></span>
-    </div>
-
-    <!-- Encabezado -->
-    <div class="page-header">
-        <div class="page-header-left">
-            <h2>Gestión de Personas</h2>
-            <p>Consulta y administración de personas registradas</p>
+    <main class="page-container">
+        <!-- Mensajes -->
+        <div class="alert-success" id="alertSuccess" style="display:none;">
+            <span id="msgSuccess"></span>
         </div>
 
-        <div class="header-actions">
-            <button type="button" id="btnNuevaPersona" class="btn-primary">
-                + Nueva Persona
-            </button>
+        <div class="alert-error" id="alertError" style="display:none;">
+            <span id="msgError"></span>
         </div>
-    </div>
 
-    <!-- Estadísticas -->
-    <div class="stats-row">
-        <div class="stat-card">
-            <div class="stat-icon" style="background:#e0f2fe;" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="1.8">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                    <circle cx="9" cy="7" r="4" />
-                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                </svg>
+        <!-- Encabezado -->
+        <div class="page-header">
+            <div class="page-header-left">
+                <h2>Gestión de Personas</h2>
+                <p>Consulta y administración de personas registradas</p>
             </div>
-            <div class="stat-info">
-                <p>Total Personas</p>
-                <strong id="statTotal">0</strong>
+
+            <div class="header-actions">
+                <button type="button" id="btnNuevaPersona" class="btn-primary">
+                    + Nueva Persona
+                </button>
             </div>
         </div>
 
-        <div class="stat-card">
-            <div class="stat-icon" style="background:#fef3c7;" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2">
-                    <rect x="3" y="4" width="18" height="16" rx="2" />
-                    <line x1="7" y1="9" x2="12" y2="9" />
-                    <line x1="7" y1="13" x2="15" y2="13" />
-                </svg>
-            </div>
-            <div class="stat-info">
-                <p>Identificación Cédula</p>
-                <strong id="statCedula">0</strong>
-            </div>
-        </div>
-
-        <div class="stat-card">
-            <div class="stat-icon" style="background:#ede9fe;" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2">
-                    <circle cx="12" cy="8" r="4" />
-                    <path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2" />
-                </svg>
-            </div>
-            <div class="stat-info">
-                <p>Menores de Edad</p>
-                <strong id="statMenor">0</strong>
-            </div>
-        </div>
-    </div>
-
-    <!-- Tabla -->
-    <div class="table-card">
-        <!-- Toolbar -->
-        <div class="table-toolbar">
-            <div class="search-wrap">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <circle cx="11" cy="11" r="8" />
-                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
-                </svg>
-                <input type="text" id="searchInput" class="search-input" placeholder="Buscar por nombre o identificación">
+        <!-- Estadísticas -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-icon" style="background:#e0f2fe;" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0369a1" stroke-width="1.8">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <p>Total Personas</p>
+                    <strong id="statTotal">0</strong>
+                </div>
             </div>
 
-            <div class="toolbar-right">
-                <select id="perPageSelect" class="filter-select">
-                    <option value="5">5 por página</option>
-                    <option value="10" selected>10 por página</option>
-                    <option value="25">25 por página</option>
-                </select>
+            <div class="stat-card">
+                <div class="stat-icon" style="background:#fef3c7;" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="16" rx="2" />
+                        <line x1="7" y1="9" x2="12" y2="9" />
+                        <line x1="7" y1="13" x2="15" y2="13" />
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <p>Identificación Cédula</p>
+                    <strong id="statCedula">0</strong>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background:#ede9fe;" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2">
+                        <circle cx="12" cy="8" r="4" />
+                        <path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2" />
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <p>Menores de Edad</p>
+                    <strong id="statMenor">0</strong>
+                </div>
             </div>
         </div>
 
         <!-- Tabla -->
-        <div class="table-responsive">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Identificación</th>
-                        <th>Tipo</th>
-                        <th>Nombre completo</th>
-                        <th>Correo</th>
-                        <th>Sexo</th>
-                        <th>Tipo sangre</th>
-                        <th>Nacionalidad</th>
-                        <th>Fecha nacimiento</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-
-                <tbody id="personasTbody">
-                    <tr>
-                        <td colspan="9">
-                            <div class="empty-state">
-                                <p>Cargando personas...</p>
-                            </div>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <!-- Footer paginación -->
-        <div class="table-footer" id="tableFooter" style="display:none;">
-            <span class="pagination-info" id="paginationInfo">Cargando...</span>
-            <div class="pagination-controls" id="paginationBtns"></div>
-        </div>
-    </div>
-
-    <!-- Modal Ver Persona -->
-    <div class="modal-backdrop" id="modalVerPersona" style="display: none;" aria-hidden="true">
-        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalPerNombre">
-            <div class="modal-header">
-                <div>
-                    <h3 id="modalPerNombre">Detalle de Persona</h3>
-                    <p id="modalPerSubtitulo">Información general de la persona</p>
-                </div>
-                <button type="button" class="modal-close" id="btnCerrarModalPer" aria-label="Cerrar modal">&times;</button>
-            </div>
-
-            <div class="modal-body">
-                <div class="modal-badges">
-                    <span id="modalChipIdentificacion" class="badge badge-active">-</span>
-                    <span id="modalChipTipo" class="badge badge-active">-</span>
-                    <span id="modalChipSangre" class="badge badge-active">-</span>
+        <div class="table-card">
+            <!-- Toolbar -->
+            <div class="table-toolbar">
+                <div class="search-wrap">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                    <input type="text" id="searchInput" class="search-input" placeholder="Buscar por nombre o identificación">
                 </div>
 
-                <div class="modal-info-grid">
-                    <div class="modal-info-item">
-                        <span class="modal-field-label">Identificación</span>
-                        <span id="modalPerIdentificacion" class="modal-field-value">-</span>
-                    </div>
-
-                    <div class="modal-info-item">
-                        <span class="modal-field-label">Tipo de identificación</span>
-                        <span id="modalPerTipo" class="modal-field-value">-</span>
-                    </div>
-
-                    <div class="modal-info-item">
-                        <span class="modal-field-label">Nombre</span>
-                        <span id="modalPerPrimerNombre" class="modal-field-value">-</span>
-                    </div>
-
-                    <div class="modal-info-item">
-                        <span class="modal-field-label">Apellidos</span>
-                        <span id="modalPerApellidos" class="modal-field-value">-</span>
-                    </div>
-
-                    <div class="modal-info-item">
-                        <span class="modal-field-label">Fecha de nacimiento</span>
-                        <span id="modalPerNacimiento" class="modal-field-value">-</span>
-                    </div>
-
-                    <div class="modal-info-item">
-                        <span class="modal-field-label">Correo</span>
-                        <span id="modalPerCorreo" class="modal-field-value">-</span>
-                    </div>
-
-                    <div class="modal-info-item">
-                        <span class="modal-field-label">Sexo</span>
-                        <span id="modalPerSexo" class="modal-field-value">-</span>
-                    </div>
-
-                    <div class="modal-info-item">
-                        <span class="modal-field-label">Tipo de sangre</span>
-                        <span id="modalPerSangre" class="modal-field-value">-</span>
-                    </div>
-
-                    <div class="modal-info-item">
-                        <span class="modal-field-label">Nacionalidad</span>
-                        <span id="modalPerNacionalidad" class="modal-field-value">-</span>
-                    </div>
+                <div class="toolbar-right">
+                    <select id="perPageSelect" class="filter-select">
+                        <option value="5">5 por página</option>
+                        <option value="10" selected>10 por página</option>
+                        <option value="25">25 por página</option>
+                    </select>
+                    <button id="refresh" class="btn-primary" type="button">Actualizar</button>
                 </div>
             </div>
 
-            <div class="modal-footer">
-                <button type="button" class="btn-primary" id="btnCerrarModalPerFooter">Cerrar</button>
+            <!-- Tabla -->
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Identificación</th>
+                            <th>Tipo</th>
+                            <th>Nombre completo</th>
+                            <th>Correo</th>
+                            <th>Sexo</th>
+                            <th>Tipo sangre</th>
+                            <th>Nacionalidad</th>
+                            <th>Fecha nacimiento</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="personasTbody">
+                        <tr>
+                            <td colspan="9">
+                                <div class="empty-state">
+                                    <p>Cargando personas...</p>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Footer paginación -->
+            <div class="table-footer" id="tableFooter" style="display:none;">
+                <span class="pagination-info" id="paginationInfo">Cargando...</span>
+                <div class="pagination-controls" id="paginationBtns"></div>
             </div>
         </div>
-    </div>
+    </main>
 
     <!-- Modal Crear / Editar Persona -->
     <div class="modal-backdrop" id="modalFormPersona" style="display: none;" aria-hidden="true">
